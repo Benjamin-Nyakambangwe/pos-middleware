@@ -1,0 +1,2962 @@
+ACI Logo
+eSocket.POS Release Notes
+Postilion ®
+ACI Worldwide, Inc
+2021-04-26
+
+ 
+
+Notices
+© Copyright ACI Worldwide, Inc. 2021 All information contained in this documentation, as well as the software described in it, is confidential and proprietary to ACI Worldwide, Inc., or one of its subsidiaries, is subject to a license agreement, and may be used or copied only in accordance with the terms of such license. Except as permitted by such license, no part of this documentation may be reproduced, stored in a retrieval system, or transmitted in any form or by electronic, mechanical, recording, or any other means, without the prior written permission of ACI Worldwide, Inc., or one of its subsidiaries.
+
+ACI, ACI Worldwide, ACI Payments, Inc., ACI Pay, Speedpay and all ACI product/solution names are trademarks or registered trademarks of ACI Worldwide, Inc., or one of its subsidiaries, in the United States, other countries or both. Other parties’ trademarks referenced are the property of their respective owners.
+
+1. About this publication
+This document provides a summary of the recent changes made to eSocket.POS Version 3.0.
+
+1.1. Audience
+This document is intended for consumers installing, updating, and configuring eSocket.POS.
+
+1.2. Documentation and support
+When you install a new or upgraded version of eSocket.POS, see the documents included with the release or in the Postilion documentation library.
+
+You can view or log support cases through the HELP24 database. To apply for an account, contact your ACI Worldwide customer manager.
+
+https://www.aciworldwide.com/support
+
+2. Getting started
+eSocket.POS, released in April 2021, is built with:
+
+Realtime Framework Developer Edition: v4.3 sp1 Patch 840.
+
+This release includes the following major enhancements:
+
+Support for a platform-independent serial communication library
+
+Renewal of the silent installation procedure
+
+Support for packaged installation
+
+Support for Windows 2019 and SQL Server 2019
+
+Enhancements for the eSocket.POS Service Framework, which now provides a Service Utility for modifying services
+
+2.1. Terminology
+AID
+Application Identifier
+
+RID
+Registered Application Provider Identifier
+
+POS
+Point of Sale
+
+PED
+PIN entry device
+
+P2PE
+Point-to-point encryption
+
+EMV
+Europay MasterCard/Visa.
+A global standard to ensure security and global acceptance, using chip-based Debit and Credit Card transactions.
+
+XML
+Extensible Markup Language
+
+DCC
+Dynamic Currency Conversion
+
+PAN
+Primary Account Number
+
+ICC
+Integrated circuit card
+
+HEX
+Hexadecimal
+
+HTTP
+Hypertext Transfer Protocol
+
+SAP
+Service access point
+
+TLS
+Transport Layer Security
+
+CVV
+Card Verification Value
+
+CVV2
+Card Verification Value 2
+
+RFID
+Radio-frequency identification
+
+EFT
+Electronic Funds Transfer
+
+SDK
+Software Development Kit
+
+SCA
+Secure Cardholder Authentication
+
+API
+Application Programming Interface
+
+SAFQ
+Store-and-forward Queue
+
+OPI
+Oracle Payment Interface
+
+RKD
+Remote Key distribution
+
+MIF
+Multilateral interchange fees
+
+TPR
+Transaction Processing Results
+
+2.2. Prerequisites or dependencies
+There are no dependencies from other products for this release.
+
+2.3. Deprecation information
+The following has been deprecated with this release:
+
+The Windows Event Log is no longer used as the log driver for eSocket.POS. The Log4J Log Driver is now used.
+
+2.4. Installation changes
+Installation changes
+
+Descriptions
+
+Java-based installer
+
+The silent installer mechanism has been replaced with a Java-based installer, which takes a configuration file as input for the installation.
+
+eSocket.POS 3.0 upgrade
+
+The upgrade to eSocket.POS 3.0 is performed alongside the existing eSocket.POS 2.8 installation in a different installation directory.
+
+2.5. Upgrade and rollback options
+See the "eSocket.POS installation utility - Upgrade" and "eSocket.POS installation utility - Rollback" topics in the eSocket.POS User Guide for detailed steps and guidance.
+
+3. Product enhancements
+JIRA # Support Case #	Module	Title	Description
+POST-74786
+
+eSocket.POS 3.0
+
+Provide platform independent Serial Communication Library
+
+Previously, the Java CommAPI was the only library able to handle communication to a PIN PAD connected through a serial port.
+
+Now, eSocket.POS 3.0 provides a library called "jSerialComm". It is supported on both 32-bit and 64-bit platforms on Windows and Linux.
+
+POST-72594
+
+eSocket.POS 3.0
+
+Provide HSQL as a standard DBMS with the distribution of eSocket.POS
+
+HSQL is now part of the eSocket.POS distribution because it is lightweight and portable. (This is now the standard supported database for eSocket.POS and is configured in standalone mode).
+
+POST-71082
+
+eSocket.POS 3.0
+
+Third-party library remediation and removal of platform dependencies
+
+The eSocket.POS installation process now features regional packages for installation of the product and its product extensions and device drivers. US and EU region-specific packages are currently available.
+
+eSocket.POS 3.0 is no longer bundled with compiled help (CHM) files that are only supported on Windows. Customer-facing documentation, requiring the Microsoft HTML Help extension, has been replaced with HTML-format documentation.
+
+eSocket.POS was updated with new service infrastructure. Previously, services required native libraries to be shipped within the product. These have been removed and replaced with the new service infrastructure that has less dependencies.
+
+4. Product fixes
+JIRA # Support Case #	Description
+PSTLN-31722: [786026]
+
+eSocket.POS can send multiple connection requests to the PED when the PED does not respond to a connection request within 2 secs. This can sometimes result in multiple connections to the PED, resulting in unexpected connection issues. DeviceConnection has been updated to ensure that only one connection is maintained, and an old connection is closed before switching to a new connection. RemoteSink has also been updated to close an old connection before establishing a new connection to remote host.
+
+PSTLN-31316: [785702]
+
+Fixed an issue where eSocket.POS did not keep track of inflight transactions accurately while handling concurrent transactions from POS. This issue resulted in a timer based transaction (like Serial number validation) to be incorrectly triggered while a transaction is in flight.
+
+PSTLN-31390: [783293]
+
+ComponentTranStoreCleaner has been updated to resolve a race condition that could cause terminal initialization to fail.
+
+PSTLN-30125: [773335]
+
+Updated eSocket.POS to standardize the data sent in the 8A tag to the PED.
+
+POST-74943, POST-74944: [xxxxxx]
+
+eSocket.POS has been updated to allow the Point of Sale to retrieve the current EMV CAPK records downloaded from the remote host.
+
+POST-74670: [770559]
+
+Updated receipt printer component to support "CONSUMER DEVICE" as a verification method.
+
+POST-70853: [xxxxx]
+
+Extended the documentation for indicating the unsupported Log4J appenders.
+
+POST-70671: [769368]
+
+Updated eSocket.POS to support changing the date/time format for HTML and PED print strategies.
+
+POST-72602: [769330]
+
+Updated eSocket.POS to log a warning when the JDBC URL configured contains the username or the password.
+
+POST-68411: [774609]
+
+eSocket.POS Config Agent has been updated to clean the empty folders left behind when upload requests are processed.
+
+PSTLN-29813: [769280]
+
+eSocket.POS throws an NullPointerException when processing a 0800 RKD requests, where the PAN is not set.
+
+PSTLN-29740: [769005]
+
+Previously, eSocket.POS populate lodging data as received from the POS in the wrong structured data key 'LodgingData'.
+
+This data is now correctly forwarded upstream in the structured data key 'Postilion:LodgingData'.
+
+PSTLN-29496: [768868]
+
+Updated the Remote Key Distribution (RKD) logic to support the System Malfunction (96) response code.
+
+PSTLN-29602: [768368]
+
+Fixed and issue where the order of display for AIDs of the same priority were not presented in the order that is was sent to the device.
+
+PSTLN-29335: [768053]
+
+Fixed and issue where a NullPointerException could be thrown when a line item display End message is processed before the processing of an in-progress Transaction Result or Item Detail message completes.
+
+PSTLN-29371 [768020]
+
+Added an additional EMV AID parameter, AMEX_KERNEL_VERSION for Amex.
+
+PSTLN-29259 [766870]
+
+Fixed an issue where ConfigAgent would send 0’s as the active timestamp when checking for config updates, after it has already successfully received config.
+
+PSTLN-29446 [766833]
+
+PipelineComponentEMV has been updated to provide configuration for customers to disable 0620 advices sent upstream with second cryptogram data.
+
+PSTLN-29049 [766644]
+
+Added additional EMV AID custom data parameters, MC_PHONE_MESSAGE_TABLE for MasterCard.
+
+PSTLN-29316 [765562]
+
+Fixed an issue where eSocket.POS SRSL optional function did not work for Structured Data tags, this led to <not set> values being printed on receipts.
+
+PSTLN-29310 [765562, 765703]
+
+The Card Acceptor ID Code pipeline component had been updated to populate the card acceptor ID code from the original transaction for advices.
+
+PSTLN-29176 [764734]
+
+Added support for EMV Quick chip contactless.
+
+PSTLN-28941[763673]
+
+Fixed an issue where eSocket.POS added an unnecessary 15 second delay when processing file download timer during initialization.
+
+PSTLN-28738,PSTLN-28691 [762179]
+
+Updated eSocket.POS OPI has been updated to correctly cancel transactions using retrieval reference number.
+
+PSTLN-28801 [762170]
+
+Minor enhancements to eSocket.POS HSQL database support documentation.
+
+PSTLN-28760 [761746]
+
+Resolved an issue where the DataName field would be populated with an invalid value in some OPI responses.
+
+PSTLN-28800 [656303,761414]
+
+Fixed an issue where the database user could not be created when installing eSocket.POS on SQL Server 2014 and later.
+
+PSTLN-28635 [761015]
+
+Fixed an issue where eSocket.POS reset the device after declining a message because the device is busy.
+
+PSTLN-28523 [759854]
+
+Updated eSocket.POS to use the ICC Request Data of the 0110/0210 in the 0420 if the ICC Response Data of the 0210 is missing the ICC Request data.
+
+PSTLN-28449 [759828]
+
+Updated eSocket.POS to allow for the configuration of Dynamic Contactless Reader Limit schemes that do not include the Application Program Id field.
+
+PSTLN-28581 [259801]
+
+Fixed an issue where eSocket.POS became unresponsive when a terminal resync and a key exchange were processed at the same time.
+
+PSTLN-28491 [759690]
+
+Updated eSocket.POS to ensure PipelineComponentWaitForCardRemoval does not process messages that are injected by PipelineComponentLateFallback.
+
+PSTLN-28532 [759369]
+
+Fixed an issue where the incorrect message type was being set for OPI gift card transactions if cashout mode 2 (Deactivate) is configured.
+
+PSTLN-28138 [758891]
+
+Fixed an issue where eSocket.POS did not send an advice after a Sink config change.
+
+eSocket.POS now forwards a message to any available sink node when no retention data is present, and the configuration has changed to a Dual Sink setup while eSocket.POS was down.
+
+PSTLN-28473 [758862]
+
+Added the ability to retrieve a pipeline component’s parameters through the Information Server to allow device drivers access to the information before the pipelines have been initialized.
+
+PSTLN-28026 [757324]
+
+Added processing to calculate the Terminal Risk Management Data (tag 9F1D) and made updates to the custom data aid parameter processing.
+
+PSTLN-26979 [xxxxx]
+
+Fixed a Nullpointer exception that can occur in PipelineComponentEMV for contactless magstripe transaction.
+
+PSTLN-27956 [754786]
+
+Enhanced the initialization logic of PipelineComponentAccount to allow plugins to load additional named parameters.
+
+PSTLN-28005 [754749]
+
+Updated PipelineComponentFallbackIndicator to set the fallback flags if they are received from the POS.
+
+PSTLN-27669 [753795]
+
+Updated eSocket.POS to enable the property 'postilion.esocketpos.CloseOldTerminalConnectionOnReconnect' by default to clean up old connections from terminals properly.
+
+ACI does not recommend disabling this property. See the user guide for more details.
+
+Also, enhanced eSocket.POS to allow plugins to maintain one connection per SAP per terminal when this property is enabled.
+
+As eSocket.POS serves only one SAP per terminal, the condition of more than one SAP per terminal was not catered to previously, while closing old connections.
+
+PSTLN-27142 [749580]
+
+Updated eSocket.POS Receipt Printing to no longer double escape certain characters.
+
+PSTLN-27435 [749482]
+
+The Certificate Manager pipeline component has been updated to limit the number of retries of key exchange when an error occurs.
+
+PSTLN-26965 [749478]
+
+Updated eSocket.POS EMV component to populate Tag 4F (Application Identifier) in the TlvIccDataExtended structured data field if available in the IccRequest for EMV transactions.
+
+PSTLN-27173 [748601]
+
+Fixed an issue where a device driver going into a suspending state causes eSocket.POS to stop responding.
+
+PSTLN-26831 [747585]
+
+Updated the EventHandler to de-register a listener for Callbacks and not just Events.
+
+PSTLN-26906 [747699]
+
+Updated EMV Config Pipeline Component to send a completion status message for EMV config file download.
+
+PSTLN-27146 [747634]
+
+Updated the default for the property 'postilion.esocketpos.CloseOldTerminalConnectionOnReconnect' to be disabled, that is, value set to 'false', as it might lead to connection management issues after sign-off for terminals not accepting new connections on eSocket.POS.
+
+PSTLN-26767 [746982, 749353]
+
+Updated the database table esp_command_requests to avoid integer overflow of the primary key.
+
+PSTLN-27066 [746303]
+
+Fixed an issue where Config Agent caused eSocket.POS to hang on initialization when the "postilion.esocketpos.ConfigAgentSendPedInstallFeedback" property was not set to true.
+
+PSTLN-26844 [745051]
+
+Updated eSocket.POS to ignore feedback file validation when a custom Config Module Processor is configured, and it doesn’t provide an implementation for feedback file validation.
+
+PSTLN-26824 [744112]
+
+Updated eSocket.POS to mask electronic signature data in the trace.
+
+PSTLN-26591 [742389]
+
+eSocket.POS now correctly populates the EMV structured data fields in a 0420 reversal or 0220 completion received more than 2 minutes after the original authorization (0100/0200).
+
+PSTLN-26539 [741957]
+
+Previously, if point-to-point encryption (P2PE) was enabled, the authorization message following an implicit DCC rate request was missing some fields, such as field 2 (PAN) and field 35 (track 2 data).
+
+PSTLN-24055 [740430, 740594]
+
+Updated Config Agent to validate the content in package feedback files before sending them to Config Server.
+
+PSTLN-26186, PSTLN-26868 [740197, 745187]
+
+Previously, advices could get stuck in state 20 (indicating it is being rerouted between the two active/active Remote Sinks), while being delivered to the host in a dual sink setup (for example active/active).
+
+This issue might occur while using a store server deployment of eSocket.POS where terminals use the same range for their RRN/STAN, but could also manifest with eSocket.POS installed on the POS.
+
+PSTLN-26421 [740113]
+
+Fixed an issue where the WaitForAuth pipeline component would not update the PED display after OPC re-selection attempts.
+
+PSTLN-26391 [740106]
+
+Updated the eSocket.POS Information Server with a framework update to support wait for card removal timeout period.
+
+PSTLN-25989 [736646]
+
+eSocket.POS will now reinitialize a serial port connection if a physical or OS-level serial communication failure occurs.
+
+PSTLN-25553 [735936]
+
+Updated eSocket.POS to allow a single connection from the POS per terminal.
+
+This feature is available for both message front-end and XML interface and configurable using system property 'postilion.esocketpos.CloseOldTerminalConnectionOnReconnect'.
+
+This property is enabled by default.
+
+PSTLN-26073 [735870]
+
+Fixed an issue where reversals for Quick Chip transactions were using the incorrect ICC data.
+
+PSTLN-25841,PSTLN-26869 [735202,740598,744503,744743,764627]
+
+eSocket.POS now monitors a terminal’s store and forward queue (SAFQ) to detect if it is not clearing/despooling, that is, advices are not being sent upstream even though the SAFQ is not empty.
+
+If this occurs, an event (SAFQ_NOT_CLEARING) is raised to the POS and a support event is logged, along with changing the terminal condition.
+
+The terminal condition along with the status of the SAFQ will be sent in the monitoring information to the upstream entity when the Monitoring pipeline component is configured.
+
+The interval and the threshold of the SAFQ monitoring functionality can be configured in the properties file.
+
+Please refer to the eSocket.POS User Guide for more details.
+
+PSTLN-25678 [733231]
+
+Fixed potential deadlock scenarios in the TranStoreCleaner pipeline component, RemoteSink, and device communication layer that might prevent a terminal in eSocket.POS from initializing successfully during a resync or when the POS application explicitly closes and re-initialized the terminal.
+
+PSTLN-25583 [732002]
+
+Device updates managed by eSocket.POS are now performed concurrently rather than one at a time per terminal.
+
+PSTLN-38704 [731409]
+
+Removed support for MERCHANT_CATEGORY_CODE and TERMINAL_COUNTRY_CODE within the EMV AID parameters.
+
+PSTLN-25660 [731404]
+
+The GET_DEVICE_INFO callback now returns an empty response if the device is in a busy state (for example, during a file load) after waiting a maximum of 15 seconds for the device to become available.
+
+PSTLN-25564 [730882]
+
+Fixed an issue where the DCC offer status screen was being immediately cleared at the POS and replaced with the authorization in progress screen.
+
+PSTLN-25522 [730850]
+
+Updated Pipeline Component Cashback to check if the Application Usage Control data retrieved from ICC cards allows domestic or international cashback when processing Quick Chip transactions
+
+PSTLN-25386 [730395]
+
+eSocket.POS now supports non-sensitive EMV data from the POS using TlvIccDataExtended structured data tag when the POS drives the PED over the eSocket.POS interface or API.
+
+PSTLN-25410 [730330]
+
+Updated PipelineComponentPreSwipe to prevent a possible NullPointerException from occurring when swiping a card without a service restriction code.
+
+PSTLN-25524 [730317]
+
+Removed the unwanted "TLS key store not configured" error log message when the TLS keystore has intentionally been left unconfigured.
+
+PSTLN-19101 [729903]
+
+Added new eSocket.POS properties to support auxiliary keystores.
+
+PSTLN-25493 [729012]
+
+eSocket.POS has been updated to trace the connectivity events on the MsgFrontEnd.
+
+PSTLN-25060 [728987]
+
+Updated PipelineComponentP2PESecurity to support blocking individual terminals when configured for multiple terminals.
+
+PSTLN-25371 [728268]
+
+Updated PipelineComponentOpc to update the Transmission Date and Time (field 7) when doing OPC retry.
+
+PSTLN-24690 [726577]
+
+eSocket.POS has been updated to prevent serial port connection failure from causing eSocket.POS to become unresponsive.
+
+This only applicable when running eSocket.POS on a Linux environment
+
+PSTLN-25267 [726358]
+
+Fixed an issue where the Transaction Cleaner was clearing encrypted PANs within the PAN retention period.
+
+PSTLN-25097 [725956]
+
+eSocket.POS has been updated to display the welcome screen on the PED after processing an advice (0220) transaction, and the transaction outcome was displayed on the PED.
+
+Previously, the PED did not return to the welcome screen when the transaction outcome was displayed on the PED for advice(0220) transactions.
+
+PSTLN-25082 [725899]
+
+eSocket.POS has been updated to release the terminal resources if its re-initialization fails.
+
+PSTLN-25084 [725899]
+
+eSocket.POS API has been updated to return the appropriate message reason code when a transaction fails because the terminal is not initialized.
+
+PSTLN-25139 [725627]
+
+Updated eSocket.POS to allow extensions to register for the PRE_SWIPE callback like before.
+
+This functionality was incorrectly removed while updating eSocket.POS to not allow POS to register for PRE_SWIPE callback.
+
+PSTLN-24056 [725559]
+
+Improved wording of ConfigAgent tracing when uploading feedback files to ConfigServer.
+
+PSTLN-25161 [725069]
+
+Fixed an issue where P2PE whitelist stand in transactions were declined when GDPR is enabled.
+
+PSTLN-24947 [724344]
+
+Changed logging severity of CAPKs with no associated AIDs from an error to a warning.
+
+PSTLN-24316 [720344]
+
+Enhanced EMV AID and RID functionality used by device drivers.
+
+PSTLN-24457 [718642]
+
+PipelineComponentDcc has been updated to propagate a DCC status code of YNU (no offer available) from a 0610 explicit rate response to the subsequent authorization if the rate request has been declined (for example, timed out).
+
+PSTLN-24404 [717462, 718642]
+
+PipelineComponentDcc has been updated to not decline a transaction when the DCC status code is present in the request/advice message but absent in the response message.
+
+PSTLN-24471 [717756]
+
+Updated Pipeline Component StandIn to stand-in for zero amount transactions when parameter ALLOW_ZERO_AMOUNT_STANDIN is configured to value 1.
+
+PSTLN-24161 [717756]
+
+eSocket.POS has been updated to not calculate MD5 if the device driver is setting the MD5 value to 0 while uploading the file on PED.
+
+PSTLN-24321 [717649]
+
+Updated PipelineComponentExpDate to correctly handle Track2 data that does not contain the expiry date.
+
+PSTLN-24383 [717546]
+
+Fixed an issue where stopping a Timer may remove other active Timers.
+
+PSTLN-24249 [717533]
+
+eSocket.POS has been updated to add proper reason when transaction is suspended.
+
+PSTLN-24289 [717382]
+
+PipelineComponentDcc now supports a parameter that includes currency conversion information in a transaction (in field 127.22) when the DCC offer was declined.
+
+PSTLN-24020 [716504]
+
+Added utility methods for CVM Results processing.
+
+PSTLN-24215 [716504]
+
+eSocket.POS has been updated to populate EMV Tag 84 ((Dedicated filename) for all EMV transactions.
+
+PSTLN-24299 [716504]
+
+eSocket.POS has been updated to populate EMV Tag 4F (Application Identifier) for all EMV transactions.
+
+PSTLN-24254 [716290]
+
+Updated the display during Dynamic Currency Conversion.
+
+PSTLN-24233 [716194]
+
+eSocket.POS has been updated to properly validate DCC Card Accepter and DCC Terminal Identifier fields Currency Conversion Information.
+
+PSTLN-24194 [716188]
+
+ConfigAgent ConfigStartupJitterTime has been updated to correctly default to ConfigDownloadJitterTime.
+
+PSTLN-29165 [716021, 716062, 716184, 716402, 716668]
+
+Updated OPC support to include additional fields.
+
+PSTLN-23755 [715550]
+
+eSocket.POS has been updated to prevent external entities from registering for callbacks used internally by eSocket.POS.
+
+PSTLN-23785 [714505]
+
+Updated PipelineComponentAcquirer to populate 'Acquirer Institution Id' (Field 32) and 'Receiving Institution Id' (Field 100) for Issuer Scripts Results (0620).
+
+Previously, these fields were not being set for Issuer Scripts (0620) resulting in routing errors at the upstream entity.
+
+PSTLN-23977 [714021]
+
+eSocket.POS has been updated to allow a device driver to suppress sending a DEVICE_STATUS event per file during file download.
+
+PSTLN-23867 [714021]
+
+eSocket.POS has been updated to trace the connectivity events on the XML Interface.
+
+PSTLN-15705 [713895]
+
+The UpgradeManager service on Windows now correctly enters the running/started state only after all patches/upgrades have been installed.
+
+This correctly prevents the eSocket.POS and ConfigAgent services from starting up while the upgrades are still in progress.
+
+NOTE: In a command line scenario sc start must be used to start the service (not net start).
+
+PSTLN-23760 [713788]
+
+eSocket.POS has been updated to echo back CheckData in the response to POS, if its present in the request message to host.
+
+PSTLN-23766 [712602]
+
+eSocket.POS has been updated to indicate whether PreSwipe was cancelled by a customer or operator using the PRE_SWIPE_CANCELLED events.
+
+PSTLN-23360 [711253]
+
+eSocket.POS has been updated to exclude Signature Capture and Signature Lookup messages while fetching the original transaction for linked transactions.
+
+PSTLN-23045 [710820, 716422]
+
+Added support for eSocket.POS to use multiple technologies per acquirer mapping with non-normalized config.
+
+PSTLN-23539 [710286]
+
+Updated pipeline component RKD manager to fail due to a XFailedToStart exception when parameter Device Name is not configured.
+
+PSTLN-23551 [710188]
+
+eSocket.POS has been updated to include 'Account' key value pair in the CARD_READ event sent to POS, if CARD_READ_EVENT_MODE is set to 1 for Pipeline component Pre-swipe.
+
+PSTLN-23570 [710184]
+
+Resolved an issue processing account selection for transactions linked to CARD_READ requests.
+
+PSTLN-23410 [709989]
+
+Added new property 'ConfigStartupJitterTime'.Config Agent can now be configured with startup jitter time interval which will allow it to immediately poll ConfigServer.
+
+This property will override ConfigDownloadJitterTime value if ConfigPollOnStartUp property is defined.
+
+PSTLN-23421 [709796]
+
+Resolved an issue where a stack trace was incorrectly displayed when running eSocket.POS from a console window and an XEmvUnableToExtract exception was raised.
+
+PSTLN-23132 [708338]
+
+Added a new reason code for when a XDeviceDeclined error occurs to represent unsupported cards
+
+PSTLN-23159 [708161]
+
+eSocket.POS has been updated to validate terminal capabilities configured at AID level to contain valid hexadecimal characters only
+
+PSTLN-23214 [707538]
+
+Fixed a StringIndexOutOfBoundsException occurring when loading a CA Public Key file with an empty expiration date value.
+
+PSTLN-23154 [707538]
+
+Fixed an issue where the Transaction Amount (Field 4) was being incorrectly changed when an offline refund approval occurred.
+
+PSTLN-23157 [706600]
+
+Updated eSocket.POS to correctly dispose resources for the device data capture pipeline component upon closing a terminal.
+
+Previously, this caused out of memory exceptions when used in an environment where initialization happens often.
+
+PSTLN-22983 [705956]
+
+Resolved an issue where Apple Pay transactions were declined by Pipeline Component EMV due to being validated as EMV card based transactions.
+
+PSTLN-22930 [705026]
+
+Fixed accounts related SQL queries which have issues with HSQLDB.
+
+PSTLN-22930 [704597, 704823, 704917]
+
+Fixed an issue where account lookup failed on some versions of HSQLDB.
+
+PSTLN-22650 [703727]
+
+Added new parameter, KEY_EXCHANGE_JITTER_TIME, to PipelineComponentKeyManager which adds a random delay between sending a key exchange message.
+
+PSTLN-22664 [703727]
+
+Fixed an issue where terminals would initialize if the property postilion.esocketpos.storeserver.AutoInitTerminals is set to AllSignOn and a close message is received from the XML interface.
+
+PSTLN-22702 [703727]
+
+Fixed an issue where PipelineComponentPreswipe incorrectly set the from account instead of the to account in the processing code (Field 3) during a credit transaction.
+
+PSTLN-22715 [703727]
+
+Fixed an issue where an aborted transaction was treated incorrectly when using a check reader.
+
+PSTLN-22554 [702853]
+
+Fixed an issue where eSocket.POS does not send the ICC data to POS after a pre-swipe transaction with Quick Chip enabled.
+
+PSTLN-20897 [702489]
+
+Added tracing to the remote sink to trace reconnect attempts.
+
+POST-23631 [701730]
+
+Updated the SDK to support the retrieval of contactless dynamic reader limit configuration provided by eSocket.POS extensions.
+
+PSTLN-12998 [701900]
+
+Added support for alternate dynamic currency conversion (DCC) providers by relaxing some of the DCC field requirements.
+
+The rate source (field 127.22.CurrencyConvInfo.RateSrc) and timestamp (field 127.22.CurrencyConvInfo.Timestamp) are now allowed to be absent.
+
+PSTLN-22565 [701448]
+
+Fixed an issue where eSocket.POS does not correctly process synchronous response messages received from the connected device.
+
+PSTLN-22229 [701369]
+
+PipelineComponentDeclinedAdvices incorrectly linking transactions.
+
+PSTLN-21823 [701195]
+
+PrepaidMerchandise tag is no longer reserved for use by the eSocket.POS API and can be used within StructuredData.
+
+PSTLN-22478 [701195]
+
+eSocket.POS has been updated to always send the first ICC data for reversal advice messages(0420), generated by eSocket.POS for declined original transactions during the second ICC interaction.
+
+PSTLN-22491 [700738]
+
+Pipeline Component VeriShield TransArmor has been updated to only validate the format and length of the TRANSARMOR_TOKEN_TYPE parameter, and not its contents.
+
+PSTLN-22352 [700490]
+
+Updated PipelineComponent EMV to persist the transaction response data for 0110 and 0210 in the database after performing the second ICC interaction.
+
+Previously the transaction response data was not persisted into the database after the second ICC interaction, for certain conditions resulting in the linked transactions(0420) have incorrect ICC Data.
+
+PSTLN-22365 [700031]
+
+Updated the device communication SDK to provide additional extension points for the device endpoint filter class.
+
+PSTLN-22267 [699608]
+
+Fixed an issue where eSocket.POS is incorrectly set to PanEntryMode(field 22) to 99 in the response message(0210) to POS when an EMV transaction is declined by the host and P2PE is enabled and issuer scripts result is sent back to the host.
+
+PSTLN-22230 [699464]
+
+eSocket.POS has been updated to correctly populate MaxReliableBinLength for advices when P2PE is turned on.
+
+PSTLN-20470, PSTLN-20753 [699203, 711099, 711145]
+
+eSocket.POS has been updated to provide support for SDK managed device file download functionality.
+
+PSTLN-22120 [698862]
+
+eSocket.POS has been updated to always send first ICC data to upstream network and second ICC data in response to POS during Quick Chip transactions.
+
+PSTLN-22101 [698862]
+
+eSocket.POS has been updated to always send second ICC data in reversal advice(0420) if the original EMV transaction is approved.
+
+Previously the first ICC data was sent to host if the reversal advice(0420) comes within 2 minutes and second ICC data was sent to host if the reversal advice(0420) comes after 2 minutes.
+
+PSTLN-22076 [698482]
+
+Fixed a potential JDBC connection leak issue that may occur when returning old connections to the JDBC connection pool.
+
+PSTLN-21901 [697479]
+
+A new parameter for PipelineComponentPreSwipe has been added to manage when CARD_READ responses are sent to the terminal.
+
+The contents of the CARD READ event may now conditionally include 'ResponseCode' and 'MessageReasonCode' key value pairs.
+
+PSTLN-19705 [697346]
+
+eSocket.POS will cancel PRE_SWIPE event after the new keys have been downloaded to the PED during Remote Key Distribution Key Exchange, to reset eSocket.POS to the right state to process new PRE_SWIPE events.
+
+PSTLN-21935 [697274]
+
+Resolved an issue where eSocket.POS allowed line item display device interactions to be processed at the same time as device polling or serial number validation.
+
+PSTLN-21989 [697239]
+
+Cheque Auth component has been updated to populate the receiving institution ID with all validations.
+
+PSTLN-21884 [697003]
+
+Cheque Auth component has been updated to populate the receiving institution ID when configured in the no insert of check details operating mode.
+
+PSTLN-21581 [696963]
+
+A warning event is now logged if a single connection SAP (that is, shared SAP) receives an orphaned message.
+
+This typically occurs if the upstream host does not populate the terminal ID field(s) in a response message correctly.
+
+PSTLN-20935 [696929]
+
+eSocket.POS has been updated to allow the configuration of custom RDK decline response codes.
+
+PSTLN-21144 [696923]
+
+Fixed an issue where eSocket.POS incorrectly indicated that transactions should be routed using the AID.
+
+PSTLN-21925 [696866]
+
+Resolved an issue whereby transactions in the store and forward queue would be blocked.
+
+This occurred if a request advice came through that didn’t have a transaction linking number in the message.
+
+PSTLN-21364 [696821]
+
+Resolved an issue where eSocket.POS pre swipe would process a stop listen event while processing a card read.
+
+PSTLN-21921 [696636]
+
+Provided eSocket.POS with the ability to use RXTX as an alternative serial port library on Linux.
+
+PSTLN-21542 [695773,696405]
+
+eSocket.POS has been updated to merge the EMV data present in First ICC with Second ICC after the second ICC interaction.
+
+This was done to resolve an issue where some EMV data were missing in the reversal messages(0420), because the EMV data was not present in the Second ICC.
+
+PSTLN-21683 [695572]
+
+Resolved an issue where ICC Request data not always sent to the POS during a Quick Chip transaction.
+
+PSTLN-21491 [694262]
+
+Resolved an issue where eSocket.POS did not populate all Quick Chip transaction ICC data fields correctly.
+
+PSTLN-20987 [693422]
+
+eSocket.POS has been updated to handle database failures during advice response processing to avoid blocking of the store-and-forward queue.
+
+PSTLN-20935 [692747]
+
+Encapsulated the verification of a valid decline, with regards to sending RKD keys, to a method.
+
+PSTLN-21129 [691795]
+
+Updated pipeline component EMV to merge IccRequest and IccResponse in the response message when using Quickchip.
+
+PSTLN-20676 [691599]
+
+Updated the EMV pipeline component to allow extensions to handle the following cases:
+
+approve or decline an EMV transaction with a cryptogram information data value of AAC for second ICC interaction.
+
+approve or decline an EMV transaction with a non AAC cryptogram information data value in second ICC interaction when the transaction was marked for force decline.
+
+PSTLN-20295 [690016]
+
+eSocket.POS was updated not to reject linked advices in case card configuration cannot be found.
+
+PSTLN-20860 [690016]
+
+eSocket.POS was updated to correctly link transactions using retrieval reference number in P2PE environment.
+
+PSTLN-20887 [689873]
+
+Updated InformationServer to make the configured Quick Chip card removal timeout available to eSocket.POS plugins.
+
+PSTLN-20734 [689543]
+
+Fixed an issue where Routing Indicator flag was added in Structured Data when processing transactions other than contact EMV.
+
+PSTLN-12840 [689029]
+
+eSocket.POS has been updated to send the linked advice messages in the correct order when Dualsink is configured in an Active/Active mode.
+
+PSTLN-19782 [688984]
+
+The eSocket.POS has been updated to raise a new event, PAN_ENTERED, for manual card entry.
+
+PSTLN-19686 [690303]
+
+eSocket.POS has been updated to send card details in clear in the CARD_READ event for non-P2PE or whitelisted cards based on the eSocket.POS card configurations.
+
+PSTLN-20294 [686687]
+
+Updated eSocket.POS to not populate the service restriction code for linked transactions when card data is not available for P2PE transactions.
+
+PSTLN-20138 [686409]
+
+Fixed an issue where the patching SDK was using installed classes to perform the upgrade.
+
+PSTLN-20077 [685571]
+
+The patching SDK has been extended to support database version checking for HSQL.
+
+PSTLN-19956 [685446]
+
+eSocket.POS has been updated to trace at an application level and tracing has been added the RESTART command.
+
+PSTLN-19839 [685227,686222]
+
+The PreSwipe pipeline component has been updated to block the PreSwipe event message PROMPT_READY_FOR_CARD_READ when eSocket.POS is not completely initialized or when the device is not ready.
+
+PSTLN-19800 [684774]
+
+When the postilion.esocketpos.storeserver.AutoInitTerminals property is set to None , an INIT message from the terminal over the XML/API interface will result in pre-initialization and PED sign-on being done in one atomic step.
+
+Before this fix, when the sign-on step failed, the terminal would be incorrectly left in a pre-initialized state.
+
+PSTLN-19802 [684112]
+
+Previously, when a device driver was closed while device polling or serial number validation was in progress, the polling or serial number validation was not properly shut down.
+
+In the case of polling it manifested in the periodic reopening of the device connection even after the device driver has been closed.
+
+PSTLN-19822 [684100]
+
+The parameter cvm result usage of the Pipeline component Signature can now be specified per account by setting the tag USE_CVM_RESULTS_ONLY in the custom data of the account.
+
+The value specified at the account level will supersede the value specified at the pipeline component level
+
+PSTLN-19701 [683940]
+
+Added tracing of connect, disconnect and reconnect events for device communication.
+
+PSTLN-19899 [683940]
+
+Updated the SDK to add standardized tracing to physical devices.
+
+PSTLN-19471 [683616]
+
+Refined the details of the device name parameter of Pipeline component - RKD Manager in the eSocket.POS User Guide.
+
+PSTLN-19557 [683470]
+
+The EmvConfig component has been updated to better manage CAPK downloads.
+
+PSTLN-18625 [683043]
+
+Fixed an issue on MySQL database when retrieving the POS Data field.
+
+PSTLN-19411 [682131]
+
+Fixed an issue where RKD would not occur in certain instances after eSocket.POS initialization if the startup_delay parameter was configured to the default value.
+
+PSTLN-19248 [682007]
+
+Updated the EMV component to use second ICC data when completions occur after eSocket.POS is restarted or the cached ICC data from the original transaction has expired.
+
+PSTLN-19243 [681299]
+
+Added a parameter INCLUDE_INTERVENE_RSP_CODES to the signature component to control including transactions requiring user intervention to complete (such as voice authorization) when adding the signature required structured data tag.
+
+PSTLN-19357 [681016]
+
+Updated database layer to not cache transaction lists when performing a lookup.
+
+PSTLN-19079 [680901]
+
+Added a new event ID for more refined logging during successful file uploads to device drivers.
+
+PSTLN-19015 [680901]
+
+Fixed an issue where RKD would be attempted despite eSocket.POS failing to initialize.
+
+PSTLN-19251 [680896]
+
+eSocket.POS has been updated to improve the partial AID matching algorithm.
+
+PSTLN-18997 [680555]
+
+eSocket.POS has been updated to not send the P2PE-related encrypted data for advice messages when P2PE is turned On.
+
+PSTLN-18880 [680249]
+
+Updated eSocket.POS to not populate the expiry date for linked transactions when card data is not available for P2PE transactions.
+
+PSTLN-19098 [680213]
+
+EMV pipeline component has been changed to allow refunds of contactless transactions to be approved offline.
+
+This functionality is controlled by the new PROCESS_REFUNDS_OFFLINE parameter.
+
+PSTLN-18948 [679979]
+
+eSocket.POS has been updated to correctly process EMV Issuer Scripts to retain the ASCII pipe character, only if it is a script separator and not when it is a part of the script itself.
+
+PSTLN-18720 [679823]
+
+Fixed an issue where PipelineComponentDeviceDataCapture did not add the serial number to the structured data field of advice messages during Offline Stand-in.
+
+PSTLN-19105 [679101]
+
+Added a null safety check to DeviceManager preventing the in-flight transaction retrieval to throw a null pointer exception.
+
+PSTLN-18984 [678724]
+
+Added a new pipeline component AdviceCardData which allows to return dummy PAN and user configurable expiry date in the response to POS for advices, when P2PE/OnGuard is enabled.
+
+PSTLN-18941 [678215]
+
+Added enhanced ability to EMV pipeline component to indicate why a reversal was generated based on the device failure event.
+
+This functionality is controlled by new parameter USE_DEVICE_REASON_CODE in the EMV pipeline component.
+
+PSTLN-18628 [677857]
+
+Updated PipelineComponentEMVConfig to ignore online CA Public Key loads if the EMV file version received in the file download is already loaded in the database.
+
+PSTLN-18493 [677739]
+
+The eSocket.POS device endpoint filter class has been updated to better handle unsolicited responses.
+
+PSTLN-18575 [677306]
+
+The eSocket.POS API and XMLInterface has been updated to support a new 'NetworkLabel' response property on the EspTransaction object.
+
+This provides the POS application with the name of the network that routed the transaction.
+
+PSTLN-18592 [676706]
+
+eSocket.POS has been updated to not send extended_account_number to host when P2PE is enabled and PAN length exceeds 19 digits.
+
+PSTLN-18501 [676336]
+
+Updated eSocket.POS to trace sink fail over attempts.
+
+PSTLN-18570 [676302]
+
+eSocket.POS has been updated to handle a race condition when sending asynchronous device messages.
+
+PSTLN-18586 [675847]
+
+eSocket.POS has been updated to allow the logging of support events that contains stack traces to the DB.
+
+PSTLN-18277 [675548]
+
+eSocket.POS has been updated to mask ISO Fields 102 and 103.
+
+PSTLN-18523 [675473]
+
+eSocket.POS has been updated not to fail processing a transaction which has incorrect formatted data in optional POS Data field (127.4).
+
+PSTLN-18277 [675547]
+
+eSocket.POS has been updated to allow a Form Factor Indicator value of length 1-32.
+
+PSTLN-18122 [675286]
+
+eSocket.POS has been updated to log an event for the terminal indicating successful SignOn, if the property postilion.esocketpos.storeserver.AutoInitTerminals is set to AllSignOn .
+
+PSTLN-18239 [373996]
+
+The Stand-In pipeline component has been updated to copy Address Verification Data in the advice message generated by eSocket.POS.
+
+PSTLN-17707 [673819]
+
+eSocket.POS has been updated to cache card information in memory for 0600 - Transaction Type 95 (Card Read) messages and populate the card information from memory in subsequent messages linked to the original 0600 message.
+
+PSTLN-18253 [673829]
+
+eSocket.POS ConfigAgent has been updated with the ability to abort a config load if a config download from ConfigServer fails using HTTP. This behavior is controlled by the system property 'postilion.esocketpos.ConfigShouldAbortFailedFetch'.
+
+PSTLN-17526 [673857]
+
+Updated ConfigAgent to provide more logging information in the event log when processing configuration files.
+
+PSTLN-18180 [673849]
+
+The link to the Microsoft JDBC Driver 4.0 license in the Third-party licenses page of the user guide has been corrected.
+
+PSTLN-18181 [673426]
+
+A new page was added to the user guide listing the NOTICE files distributed with eSocket.POS' third-party libraries.
+
+PSTLN-17959 [673180]
+
+PipelineComponentExpDate has been updated to get manual expiry date, based on the expiry date validation flag configured at card level.
+
+PSTLN-18113 [673011]
+
+eSocket.POS has been updated to support the Signature data in the Prompts.
+
+PSTLN-17961 [671947]
+
+Resolved an issue when processing CANCEL_TRAN events while waiting for an ACK from a connected device.
+
+PSTLN-17836 [671197]
+
+Resolved an issue where eSocket.POS plug-ins could not trigger a device reboot when the smart card reader was not configured.
+
+PSTLN-17640 [671164, 671607]
+
+PipelineComponentEmv has been updated to insert PAN Entry Mode (Field 022, positions 1 & 2) of '99', on the injected 0620 (administrative advice) message.
+
+RPE-6975 [670980]
+
+Pipeline Component RKD Manager now supports eSocket.POS active-active and active-backup.
+
+PSTLN-17580, PSTLN-17582 [670782]
+
+Added support for eSocket.POS plugins to trigger device reboots without raising the RESET_DEVICE event.
+
+PSTLN-17299 [670499]
+
+Fixed the thread race condition which resulted in the Sign-on failed error being logged at startup when eSocket.POS is configured to pre-initialize and automatically sign-on all terminals.
+
+PSTLN-17209 [669884]
+
+Updated eSocket.POS to support 'BIN Exclude' flag to exclude the BIN from the entire card product if BIN matches as an excluded BIN range.
+
+PSTLN-16894 [669239]
+
+eSocket.POS has been updated to improve handling of IO Exceptions when connected via serial to a device.
+
+PSTLN-17047 [668629]
+
+PipelineComponentDcc has been updated to handle declined message responses.
+
+PSTLN-17420 [668592]
+
+Changed the name of the "Automatic AID selection" method to "Highest-priority AID selection".
+
+PSTLN-17394 [668431]
+
+The XMLInterface and eSocket.POS Java API has been extended to support terminal transaction qualifiers.
+
+PSTLN-16547 [667787,699570]
+
+Updated the information server to calculate a MD5 for the current EMV configuration.
+
+PSTLN-16398 [667473]
+
+PAN reference not kept when ICC card approves transaction after offline host response.
+
+PSTLN-10466 [667512]
+
+eSocket.POS has been updated with a per-message pipeline filtering mechanism in the transaction engine.
+
+PSTLN-16216 [667377]
+
+PipelineComponentEmv has been updated with a new parameter - TRANAUTH_SENDS_ADV, that when enabled will send an advice upstream with the second cryptogram data for 0100s(Auths).
+
+PSTLN-17198 [667347]
+
+Resolved an issue where a resync could be processed at the same time as a device interaction.
+
+PSTLN-17213 [667347, 671607]
+
+Resolved an issue where the eSocket.POS EventHandler would keep references to old instances of classes alive after a resync.
+
+RPE-8419 [666856, 669547]
+
+Updated eSocket.POS to support the MIF AID selection options configured in ConfigServer.
+
+AIDs can now be ordered on the PED based on their priority configuration in ConfigServer, regardless of their priority indicated by the card.
+
+The MIF customer selection status will be sent to the upstream Realtime system.
+
+Note that this functionality is only enabled by a corresponding device driver implementation.
+
+PSTLN-17103 [666605]
+
+PipelineComponentRkdManager has been updated to suspend transaction processing, serial number validation and polling while a key exchange is in progress.
+
+PSTLN-17100 [666598]
+
+Resolved potential null pointer in pipeline component EMV Config.
+
+PSTLN-17042 [666450]
+
+PipelineComponentEcho has been updated to ensure the required track data is available for stand-in VeriShield transactions.
+
+PSTLN-16172 [666016]
+
+PipelineComponentCashback has been updated with a new parameter - DISABLE_CONTACTLESS_EMV_CASHBACK, which disables cashback insert mode for contactless EMV transactions.
+
+PSTLN-16750 [665633]
+
+non-P2Pe transaction failing after eSocket.POS retrieves the transaction from the database
+
+RPE-08418 [661872]
+
+Support for dynamic currency conversion (DCC) has been added. This initial implementation only supports purchases (standard checkout) and explicit DCC rate requests (0600s).
+
+PSTLN-16892 [665480]
+
+A new PipelineComponentAccount parameter 'FILTER_ACCOUNTS_ON_AID_TYPE' has been introduced.
+
+When configured and enabled, the selected account types will be filtered against the configured AID.
+
+This is done to avoid the redundant Account Selection process for EMV cards.
+
+PSTLN-16172 [665398]
+
+DatabaseUpgrader has been updated to append a CHECKPOINT command to HSQLDB alterations.
+
+PSTLN-16197 [665158]
+
+Fixed an issue where ack time outs would cause the end point filter to become unresponsive.
+
+PSTLN-16522 [664611]
+
+PipelineComponentEmv and PipelineComponentPan have been updated to use the retrieval reference number for transaction linking purposes if specified in the properties file ("postilion.esocketpos.storeserver.TransactionLinkingMethod = RETRIEVAL_REF_NR").
+
+PSTLN-16465 [664611]
+
+A trace step added in PipelineComponentStandIn to indicate the validation of the service restriction code (Field 40).
+
+PSTLN-16634 [664335]
+
+Updated eSocket.POS to always send the Track2(Field 35) in the reversal or standin advice messages generated by eSocket.POS, when VeriShield encryption is enabled.
+
+DM-68326 [663988, 665113, 665377]
+
+Added support for the Alipay transactions.
+
+PSTLN-16625 [663888]
+
+eSocket.POS has been updated to improve the logic used by CurrencyConversionDisplayAdapter to convert the currency amount from cents to a higher denomination.
+
+PSTLN-16258,PSTLN-16057[663473]
+
+Enhanced PipelineComponentAccount to allow extensions to decide if an account needs to be set by the device manager when the Account in the message is missing or not supported by the card.
+
+PSTLN-16365 [662167]
+
+Fixed an issue where the eSocket.POS ExtractConfigToXml tool fails with an index out of range exception upon extracting terminal configuration.
+
+DM-68456 [661541]
+
+Added PAY_AT_TABLE_INIT callback to allow Pay At Table transactions to be initialized.
+
+PSTLN-15963 [660706]
+
+Refactored DeviceManager to be more cleanly extended for processing offline refunds.
+
+PSTLN-15793 [660098]
+
+Updated eSocket.POS to copy the Retrieval Reference Number(Field 37) of the original message to the reversal messages when eSocket.POS generates a reversal for a declined transaction.
+
+This was done to fix issue where a reversal generated by eSocket.POS was not sent to the sink because it could not be linked to the original message when the transactions are linked by Retrieval Reference Number(Field 37).
+
+PSTLN-15667 [659602]
+
+The ability to filter and initialize Pipeline components based on Classes it inherits or extends has been added.
+
+This will enable eSocket.POS to allow partial initialization of Transaction Engine.
+
+PSTLN-15896 [659542]
+
+eSocket.POS has been updated to disallow the pre-swipe of EMV cards if the terminal accepts contactless EMV transactions.
+
+PSTLN-15920 [659509]
+
+Updated the eSocket.POS Device Manager SDK with methods allowing extensions to check whether a check reader device is busy polling and whether it has been connected.
+
+PSTLN-10466 [660083]
+
+Added support for Online EMV AID configuration, which can be enabled in the properties.txt file and is transparent to the driver implementation.
+
+Population of Online EMV AID configuration data will depend on PosConnect implementation, or host specific pipeline components.
+
+PSTLN-10466 [660083]
+
+The logical device API has been updated to allow device drivers to load temporary EMV configuration.
+
+The duration for which the configuration is in effect is device driver dependent.
+
+PSTLN-10466 [660083]
+
+The logical device API has been updated to allow device drivers that are using Master-Session key management for encryption to load PIN session keys onto the device.
+
+PSTLN-10466 [660083]
+
+The logical device API has been updated to allow device drivers to perform Message Authentication Code (MAC) calculation and MAC verification.
+
+PSTLN-15704 [659333]
+
+Resolved an issue with the handling of the CANCEL_MODE parameter for the Gratuity and Cashback Pipeline components.
+
+PSTLN-15533 [659241]
+
+eSocket.POS has been updated with the ability to retry a resync when a resync failure occurs.
+
+This behavior is controlled by the system property 'postilion.esocketpos.resync.RetryResync'.
+
+PSTLN-14979 [659232,659226]
+
+Updated eSocket.POS to correctly dispose resources for the Pre-swipe pipeline component upon closing a terminal.
+
+Previously, this caused OutOfMemory exceptions when used in an environment where initialization happens often, for example in a StoreServer environment.
+
+PSTLN-15689 [659226]
+
+Pipeline component Pre-Swipe has been updated to process EMV cards as magnetic stripe cards if the terminal is not EMV capable.
+
+PSTLN-15215 [658981]
+
+Updated eSocket.POS to link completion advices with the first transaction in a chain of transactions when using the retrieval reference number linking method.
+
+PSTLN-15751 [658901]
+
+Fixed an issue where a NullPointerException was caused by PipelineComponentReceiptPrinter as it processed response code during request processing
+
+PSTLN-15671 [658458]
+
+PROMPT_SECURE_DATA event is missing for Tap to Pay transactions.
+
+PSTLN-15491 [658914]
+
+Updated ConfigAgent to always set the store ID parameter in both GET and POST requests to the ConfigServer.
+
+PSTLN-15536 [658914]
+
+Fixed an issue where a SQLException occurred on Microsoft SQL Server Data Engine.
+
+PSTLN-15491 [657551]
+
+Updated ConfigAgent to always set the store ID parameter in both GET and POST requests to the ConfigServer.
+
+PSTLN-15536 [657514]
+
+Fixed an issue where a SQLException occurred on Microsoft SQL Server Data Engine.
+
+PSTLN-15384 [658914]
+
+eSocket.POS message caching mechanism will no longer be impacted by any system clock dysfunction.
+
+PSTLN-15025 [658914]
+
+Updated the version of xercesImpl to v2.11 to accommodate extensions that require this library.
+
+PSTLN-15491 [658914]
+
+Updated ConfigAgent to always set the store ID parameter in both GET and POST requests to the ConfigServer.
+
+PSTLN-15536 [658914]
+
+Fixed an issue where a SQLException occurred on Microsoft SQL Server Data Engine.
+
+PSTLN-15371 [656383]
+
+Updated the patch installation to handle SQL processing for older versions of HSQL.
+
+PSTLN-15424 [656383]
+
+Updated the patch installation to handle SQL processing for MySQL.
+
+PSTLN-15226 [656945]
+
+Updated PipelineComponentGratuity to include a new 'PROMPT_MESSAGE_TYPE' parameter to configure the message type that will prompt for gratuity.
+
+PSTLN-15384 [656716]
+
+eSocket.POS message caching mechanism will no longer be impacted by any system clock dysfunction.
+
+PSTLN-15025 [656566]
+
+Updated the version of xercesImpl to v2.11 to accommodate extensions that require this library.
+
+PSTLN-15384 [658914]
+
+eSocket.POS message caching mechanism will no longer be impacted by any system clock dysfunction.
+
+PSTLN-15025 [658914]
+
+Updated the version of xercesImpl to v2.11 to accommodate extensions that require this library.
+
+PSTLN-14910 [652191]
+
+Fixed an issue where signature capture was incorrectly scaled and not centered.
+
+PSTLN-15316 [655823]
+
+Introduced a new parameter in the EMV pipeline component,'FORCE_ESP_TERM_CAPABILITIES', that when set, ensures the terminal capabilities configured in eSocket.POS are always sent in ICC data.
+
+PSTLN-14876, PSTLN-15205, PSTLN-15206 [655512]
+
+Fixed an issue where timers would incorrectly timeout if the system clock changed. This functionality requires Java 1.5 or later.
+
+PSTLN-13421 [655223]
+
+Updated ConfigAgent to always set the store ID parameter in both GET and POST requests to the ConfigServer.
+
+PSTLN-15158 [654963]
+
+Updated eSocket.POS not to process any other message from POS while Key Exchange message is in process.
+
+PSTLN-15164 [654933]
+
+Updated ICC-to-TLV translation for IssuerScriptsTemplate values which contain multiple script values separated by the 'pipe' ('|') character.
+
+PSTLN-13953 [654860]
+
+Altered the "Payment Interrupt" processing to no longer consider the card’s slip description when determining whether a card is eligible for interrupt processing.
+
+Now, only the card name is considered and matched with the list of eligible cards in the terminal configuration.
+
+This functionality requires configuration downloaded from ConfigServer to be normalized.
+
+Please consult the eSocket.POS Configuration Server User Guide for information on how to normalize configuration data.
+
+PSTLN-14821 [654843]
+
+Partial AID matching will no longer fail if an the database contains an AID configured for partial matching longer than the AID received in the transaction.
+
+PSTLN-14921 [654780]
+
+While in line item display scan ahead mode, sending a line item start display callback immediately followed by and line item end line display callback will no longer reset the transaction by default.
+
+This behavior can be controlled with the 'FORCE_RESET_TRAN' parameter on PipelineComponentLineItemDisplay.
+
+PSTLN-15185 [654690]
+
+Fixed an issue where ICC data was incorrectly set when receiving zero length TLV data from devices.
+
+PSTLN-14624 [654423]
+
+Provided the ability to specify filter parameters for the Filter Class while using Generic protocol PED connection type.
+
+Filter parameters are specified as part of the Setup Data.
+
+PSTLN-14940 [653748]
+
+Updated the PipelineComponentRPS to support custom EMV configuration for Rapid Payment Schemes.
+
+PSTLN-14784 [652965]
+
+Updated the PipelineComponentGratuity to correctly handle the cardholder cancellation event when the component is configured without any parameter.
+
+PSTLN-14740 [652939]
+
+eSocket.POS has been updated to prevent a NullPointerException while processing a transaction before initializing the devices.
+
+RPE-8595 [652897]
+
+Added support for TransArmor transaction processing.
+
+PSTLN-14627 [652356]
+
+Enhanced PipelineComponentDisplayWelcome to allow eSocket.POS extensions to decide when to display the welcome screen for Advice (0230) messages.
+
+DM-3358 [651968, 653755, 654766]
+
+Added support for RFID transaction processing.
+
+PSTLN-14660 [651923]
+
+The Rids class now provides a method, isAmexRid(String), to check if a RID is an American Express RID.
+
+PSTLN-14659 [651922]
+
+The list of default RIDs for MasterCard and VISA have been updated to "A000000004,A000000005" and "A000000003,A000000098" respectively.
+
+PSTLN-14658 [651923]
+
+A new class, Rids, has been added which contains methods to check if a RID is for MasterCard or VISA.
+
+Existing code using the InformationServer methods isMasterCardRid(String) and isVisaRid(String) should be updated to use the new class.
+
+An instance of Rids can be obtained by using the getRids() method on InformationServer.
+
+PSTLN-14281 [651857]
+
+The Line Item Display component has added support for additional details including discount, tax and total.
+
+Refer to the Line Item Display components documentation.
+
+DM-59433 [651845]
+
+Added support for barcode readers.
+
+PSTLN-14543 [651475]
+
+The Receipt Printer pipeline component has been updated to support additional mapped values, including 'cardholder authentication method'.
+
+Refer to the SRSL reference page in the eSocket.POS User Guide for a full list of available tags.
+
+PSTLN-13941 [651223]
+
+The EMV pipeline component has been updated to use First ICC Data or Second ICC data for advice messages based on the parameter 'TRANADV_USE_ICC2'.
+
+PSTLN-14414 [650622]
+
+The Echo pipeline component has been updated to echo the merchant category code from the request message to response message.
+
+PSTLN-14407 [650622]
+
+The Echo pipeline component has been updated to echo the amount excluding gratuity and the gratuity amount from the request message to the response message.
+
+PSTLN-14316 [650432]
+
+Updated RemoteSink to support overriding the SAP class name for sink extensions.
+
+RPE-8622 [650162, 651424]
+
+Added the basic framework for supporting display request processing in eSocket.POS.
+
+This will allow messages to be displayed on the PIN entry device.
+
+PSTLN-14243, PSTLN-14246 [650088]
+
+Incorrect thread synchronization results in transactions being declined or messages not processed.
+
+eSocket.POS thread synchronization has been updated to be more robust.
+
+DM-67087 [650065]
+
+Enhanced the eSocket.POS PAN Encryption mechanism allowing multiple PAN encryption keys to be configured and used by extensions.
+
+The default behavior remains the usage of a single PAN encryption key
+
+PSTLN-13440 [650024, 650058]
+
+HttpClient of ConfigAgent has been updated to correctly calculate the feedback file size.
+
+Previously it incorrectly calculated the size and logged "Maximum feedback file size reached, some files will not be uploaded".
+
+PSTLN-14133 [649400]
+
+Updated eSocket.POS Pipeline Component EMV Config to store the expiration date in yyyyMMdd format.
+
+PSTLN-14131 [649355]
+
+After fallback to MSR, the specific device exception that could be generated during the subsequent MSR interaction would be ignored if fallback to manual PAN entry is enabled.
+
+eSocket.POS does not allow for more than one level of fallback and thus manual PAN entry is overridden, resulting in no PAN being obtained.
+
+This results in an incorrect error response (30) and message reason code (9701) being returned, instead of the response and message reason code contained in the device exception.
+
+PSTLN-13728 [649081]
+
+The RemoteSink now correctly unblocks the store and forward queue after an advice was discarded due to a software or database error.
+
+PSTLN-14142 [649081]
+
+Fixed an issue where named parameters would not be parsed correctly in the case where two separator characters appear in succession.
+
+PSTLN-13828 [648959]
+
+The XMLInterface and eSocket.POS Java API has been updated to not decline a transaction that contains invalid AddressVerificationResult data, if the transaction has been approved upstream.
+
+PSTLN-14007 [648795]
+
+Enhanced the ESocketPOS class to provide more accessibility to its extensions for the terminal resync operation.
+
+PSTLN-13475 [648815]
+
+Updated EMVConfig Pipeline Component to suspend incoming request messages from terminal while EMV configuration download is in progress.
+
+RPE-08683, RPE-08657 [648616]
+
+Enhanced AID selection to filter a list of EMV applications from TLV data.
+
+PSTLN-13920 [648523]
+
+Updated CVV2 Pipeline Component to prompt for CVV2 even if the transaction is validated by PIN.
+
+PSTLN-13811 [648498]
+
+Added a new event ID to log a message when the card is removed prematurely.
+
+PSTLN-9468 [648458]
+
+Fixed a corrupted 3-byte ASCII point data bug and a signature image sizing bug.
+
+PSTLN-13610 [648445]
+
+The XMLInterface has been updated to only set the EmvApplicationPreferredName attribute of an 'Esp:Transaction' XML element if all characters can be represented as ASCII.
+
+An error will not be generated if the any of the characters cannot be represented as ASCII.
+
+PSTLN-13352 [648445]
+
+The 'Decline Completion' pipeline component has been updated to consider in-flight transactions when checking for linked transactions.
+
+PSTLN-13355 [648445]
+
+The 'Decline Completion' pipeline component has been updated to consider in-flight transactions when checking for duplicate completion messages.
+
+PSTLN-11915 [648428]
+
+Added ONLINE_DECLINE_FALLFORWARD_RSP_CODES to EmvAid.
+
+PSTLN-13629 [648156]
+
+The Pre-Swipe component has been updated to not process magstripe reads of EMV cards and to prompt the user that EMV pre-swipe is not allowed.
+
+PSTLN-13840 [647952]
+
+eSocket.POS has been updated to allow retrieval of configuration processing category from extensions.
+
+RPE-07567 [648125]
+
+Changed the limits processing on the ChequeAuth pipeline component to use the new named parameters (OVERRIDE_FLOOR_LIMIT, OVERRIDE_GUARANTEE_LIMIT and DISABLE_LIMITS) and made all limits optional.
+
+PSTLN-13729 [648114]
+
+Under certain conditions, the EMV Config Pipeline component would orphan EMV file download processor threads, leading to an of memory exception being thrown.
+
+This has been corrected.
+
+PSTLN-13860 [648081]
+
+When converting between TLV and ICC data, eSocket.POS will no longer attempt to populate an empty form factor indicator (EMV tag 9F6E) if the value is not present in the TLV or ICC data.
+
+PSTLN-13859 [648081]
+
+The TerminalCapabilities class now provides methods for retrieving the individual capability components as hexadecimal strings.
+
+PSTLN-13623 [647774]
+
+Updated the Config Agent configuration loading process to rollback remote properties while rolling back terminal config in case of failure.
+
+Previously, this caused a Primary key violation in esp_properties table on the next load.
+
+PSTLN-13327 [647730]
+
+Updated eSocket.POS to log an event when DualSink is configured and the RemoteSink connection type is not set to managed.
+
+PSTLN-13741 [647648]
+
+Updated eSocket.POS to prevent it from throwing a SQL Exception on EMV AID retrieval when using a JDBC ODBC driver.
+
+PSTLN-13778 [647646]
+
+Fixed an issue where UpgradeManager was not processing the contents of the incoming folder when logging is configured.
+
+PSTLN-13694 [647621]
+
+Resolved an issue where it was possible for eSocket.POS to attempt to process a transaction at the same time as serial number validation.
+
+PSTLN-13718 [647842]
+
+eSocket.POS has been updated to now also set the Transaction Category code as part of the EMV data for the second cryptogram generation.
+
+PSTLN-13744 [647842]
+
+eSocket.POS will no longer update the PIN capture capability in POS Entry Mode (field 22) according to the EMV terminal capabilities of the application in use.
+
+PSTLN-13201 [647430]
+
+Updated eSocket.POS Pipeline Component EMV Config to avoid possible memory leaks.
+
+PSTLN-13479 [646787]
+
+Updated eSocket.POS to ignore case while checking the values for postilion.esocketpos.UseOnlineCaPublicKeys.
+
+PSTLN-13187 [646778]
+
+The timing of device communication message has been updated to ensure synchronous and asynchronous messages only send at the configured message interval.
+
+PSTLN-12718 [646414]
+
+A new AID parameter has been added that determines whether fallback should be allowed on blocked applications.
+
+PSTLN-13509 [646412]
+
+eSocket.POS has been updated to prevent a NullPointerException when attempting to perform a transaction before initialization has been completed.
+
+PSTLN-13441 [646406]
+
+Updated ComponentDirectoryCleaner to log an error event when the directory specified in the initialization parameter is not valid. Previously, it would prevent eSocket.POS from starting, causing issues for new installations of eSocket.POS.
+
+PSTLN-13533 [646384]
+
+Fixed an issue where UpgradeManager was not processing the contents of the incoming folder when logging is configured.
+
+RPE-07567 [646065, 647630, 648293]
+
+Updated the ChequeAuth pipeline component to print the transaction date on the cheque instead of the current date.
+
+Updated the CheckRead pipeline component to convert an unformatted MICR into a formatted MICR.
+
+Updated the transaction flow for checks to only print the data on the check if a request was made to read the MICR from the check in the first place.
+
+PSTLN-13453 [646039]
+
+UpgradeManager will now log started and completed events to the eSocket.POS log file.
+
+It will also log an event indicating how each file was processed.
+
+PSTLN-13072 [645762]
+
+Updated the SRSL Optional statement with an option to detect if the supplied value contains any unprintable ASCII characters (character code 0 to 31 or greater than 127).
+
+PSTLN-12829 [645677]
+
+eSocket.POS is updated to poll the device in TCP/IP mode faster when disconnected.
+
+The time interval for polling after disconnection is configurable using parameters - DeviceDisconnectPollInterval, DeviceMaxBackoffTime and CONN_TIMEOUT.
+
+PSTLN-13287 [645596]
+
+The PRE_SWIPE and LINE_ITEM_DISPLAY events/callbacks now support the tranType property, which may be used by POS applications to inform eSocket.POS of the transaction type when performing an EMV pre-read.
+
+PSTLN-13184 [645197]
+
+Updated the RemoteSink to allow extensions to decide if the Field 127.8(Retention Data) has to be set while processing a request message.
+
+By default RemoteSink will set the field 127.8(Retention Data) in a DualSink mode.
+
+PSTLN-13147 [645199]
+
+The EMV pipeline component has been updated to set the PIN capture capability in POS Entry Mode (field 22) correctly to match the AID specific terminal capabilities.
+
+PSTLN-13296 [645199]
+
+The EMV pipeline component has been updated to optionally set additional EMV tags that may be needed by some acquirers.
+
+Please consult the user guide for details on the parameter.
+
+PSTLN-13006 [644659]
+
+The Receipt Printer pipeline component has been updated with a new PAN_MASKING_SCHEME parameter to support printing of a masked PAN where everything besides the last four digits are masked.
+
+Please consult the user guide for information on how to configure this.
+
+RPE-08419 [644534]
+
+The Confirm pipeline component has been updated to display the name of the card application used to perform EMV (chip and PIN) transactions.
+
+PSTLN-12968 [644474]
+
+eSocket.POS has been updated to not perform card interactions if the card has been removed before the EMV transaction has been completed.
+
+PSTLN-12970, PSTLN-11576 [644396]
+
+Resolved an issue where it was possible for eSocket.POS to attempt to process a transaction at the same time as polling.
+
+PSTLN-12833 [644316]
+
+Improved the process of handling the response messages from the PED in a Serial Connection in order to avoid possible stale connection issues.
+
+PSTLN-13076 [644246]
+
+Transaction response data from the upstream entity is now persisted to the database.
+
+PSTLN-13082 [644241]
+
+The XMLInterface message processor has been updated to mask the HEX data of XML response messages that are written to the trace file.
+
+PSTLN-13039 [644042]
+
+The FallbackIndicator pipeline component will now return the FallbackReason indicator to the POS in response messages when fallback has occurred.
+
+This is to allow the POS to distinguish between technical and non-technical (MSR) fallback.
+
+PSTLN-12875 [644042]
+
+The FallbackIndicator pipeline component will no longer flag contactless magstripe transactions as ICC-to-magstripe fallback when the Service Restriction Code indicates that there a chip on the card.
+
+RPE-08467: [643161, 643887]
+
+Added the Payment Interrupt pipeline component which interrupts the payment process if the transaction amount must be updated.
+
+PSTLN-11880 [643687]
+
+Added support for Apple Pay NFC VAS data reads to the eSocket.POS Device Manager SDK.
+
+The TrustedCertificateStore command-line utility has also been updated to support the loading of private keys and certificate chains into the eSocket.POS keystore from PKCS #12 files.
+
+PSTLN-12941 [643583, 643637]
+
+Updated the PipelineComponentEMV to decline the transaction when it is a force decline and an AAC was not received.
+
+PSTLN-12820 [643367]
+
+Transaction response data from the upstream entity is now persisted to the database.
+
+RPE-08404 [641581, 643674, 648081, 649716, 649925, 650153]
+
+Implement functionality to support relevant ConfigServer changes for AID Extended Parameters in eSocket.POS.
+
+Uplifted utilities method to eSocket.POS for reuse.
+
+PSTLN-12766 [643311]
+
+The LineItemDisplay pipeline component has been updated to remove a terminal from line item mode in case of device failure while processing Line Item End callback.
+
+This is controlled by a configurable user parameter - FORCE_END_LINE_ITEM.
+
+PSTLN-12531 [642847]
+
+A new PartialApproval pipeline component has been added to support for partial approvals.
+
+This functionality is dependent on the device driver implementation being used supporting generic prompting.
+
+PSTLN-12700 [642696]
+
+Enhanced the ESocketPOS class to provide more accessibility to its extensions and added additional Nullpointer checks in a few classes.
+
+PSTLN-12666 [642558]
+
+Added support for setting the Transaction Category Code (EMV tag 9F53) from the EMV pipeline component.
+
+PSTLN-12461 [642558]
+
+Fixed an issue where the PanReference field would not be set in signature capture messages in the case of an offline stand-in transaction.
+
+PSTLN-12813 [642546]
+
+Enhanced DeviceCommunication to properly identify a response message from the PED to be a Sync or Async message.
+
+Prior to this change when the PED responds to a Sync request too quickly, there was a remote chance of it being processed as an Async message resulting in the PED freezing
+
+PSTLN-12738 [642373]
+
+The LineItemDisplay pipeline component has been updated to correctly display spaces when processing the transaction result value.
+
+PSTLN-12700 [642345]
+
+Enhanced MsgFrontEndProcessor to allow the extensions to decide if initialization and sign on needs to occur while creating eSocket.POS.
+
+PSTLN-12563 [642025]
+
+Fixed an issue where a dead lock between threads processing message to and from device caused a Stale connection.
+
+This resulted in the PED’s freezing.
+
+PSTLN-12529 [642010]
+
+Fixed an issue where the welcome was displayed twice at the end of a line item display.
+
+PSTLN-12313 [642005]
+
+Enhanced the QueueOrderingGateway to provide more accessibility to its extensions.
+
+PSTLN-12729 [641974]
+
+Responses that are sent to the source entity for internal generated messages will now be updated with the response information.
+
+PSTLN-12680 [641906]
+
+The PAN pipeline component now adds all the required P2PE-related fields to Structured Data during a Card Read transaction.
+
+The method removeP2peFields in the class ESocketPOS may now be overridden by plugins and customizations.
+
+PSTLN-12352 [641702]
+
+Config Agent has been updated to allow for a new property, postilion.esocketpos.ConfigAgentSoftwareUpdateBatchSize, which defines the number of software update .zip files to process before deleting all of these processed .zip files.
+
+PSTLN-12400 [641693]
+
+Updated the description of the 'NumberOfThreads' group of properties to include a recommendation of how to set them for a store-server environment.
+
+PSTLN-11166 [640718]
+
+Fixed some NullPointerExceptions that would occur when setting various RTS-related fields in the EspTransaction API object.
+
+PSTLN-11117 [640718]
+
+Date and Time fields for objects in the API are now validated according to their Date/Time format.
+
+PSTLN-11097 [640718]
+
+The API and XML interface now exposes POS Data (field 127.4 in the ISO 8583 message) on the EspNetwork object.
+
+PSTLN-11847 [640670]
+
+The CardholderName pipeline component has been updated to not fail when processing badly formatted Track1 data.
+
+PSTLN-11442 [640217]
+
+Pipeline Component Fallback Indicator has been updated to add the tag "Fallback" as a subfield of the "Postilion:TM" structured data tag.
+
+The value of "Fallback" tag will be set to "1" when fallback from EMV to Mag Stripe happens during request processing.
+
+If no fallback from EMV to Mag Stripe happens then the "Fallback" tag will not be populated.
+
+PSTLN-11462 [640197]
+
+PAN pipeline component has been updated to no longer set the expiry date from the original transaction for P2PE reversals as it may be encrypted.
+
+PSTLN-12166 [639979]
+
+Signature capture pipeline component has been updated to copy the PanReference tag from the response message when generating Administration advice messages.
+
+Additionally, the changes for PSTLN-7670 has been reverted.
+
+PSTLN-12120 [639896]
+
+Response Code pipeline component has been updated to add two new optional parameters, DISPLAY_ADVICE_OUTCOME and DISPLAY_HOST_UNAVAIL, to decide whether to display transaction outcome or not for advice messages and declined messages with response code 91.
+
+PSTLN-12169 [639610]
+
+eSocket.POS has been updated to generate timeout reversals at RemoteSink for contact chip transactions.
+
+eSocket.POS can now switch between the handling of timeout reversals at the RemoteSink or the EMV pipeline component using the property postilion.esocketpos.DontSendReversalOnSinkEmvTimeout.
+
+PSTLN-12216 [639526]
+
+Fixed a bug which caused a failure to initialize certain device drivers.
+
+PSTLN-12015 [639309]
+
+eSocket.POS can now be configured to retry device initialization at start-up.
+
+Enabling this functionality requires a number of system properties to be set, consult the User Guide for details on how to configure the postilion.esocketpos.storeserver.signon.* properties.
+
+PSTLN-12068 [639309]
+
+Improved extensibility of some of eSocket.POS' base components as well as the initialization procedures.
+
+PSTLN-12095 [639102]
+
+eSocket.POS has been updated to correctly parse unnamed and named parameters together.
+
+PSTLN-11490 [639102]
+
+The Receipt Printer pipeline component has been updated with an optional parameter, PRINT_DECLINED_AMOUNTS, which governs whether declined transactions should have the original requested transaction amount printed or not. This is disabled by default.
+
+PSTLN-12065 [638588]
+
+eSocket.POS has been updated to resolve an issue with messages unpacking incorrectly.
+
+PSTLN-11855 [638257]
+
+Added a CANCEL_MODE parameter to both cashback and gratuity components.
+
+The parameter specifies the effect on a transaction when the customer selects the cancel option on the PED, during the prompting for cashback or gratuity.
+
+The options are to cancel the transaction completely or just the cashback or gratuity portion.
+
+PSTLN-11758 [638124, 638454, 639910, 640136, 650145]
+
+eSocket.POS was updated with the following changes to add support for the mPOS bridge:
+
+Added a new parameter to custom_data in esp_device_config which allows a mobile device and device driver to communicate with each other via the mPOS bridge.
+
+Added an endpoint filter that wraps and unwraps messages to and from the mPOS bridge when configured for mPOS operations.
+
+PSTLN-12034 [637412]
+
+eSocket.POS has been updated to only process ICC Service Code if it is available.
+
+PSTLN-10886 [638090,638238]
+
+eSocket.POS has been updated to not approve repeat transaction advice messages (0220), if the original transaction has not been queued to be sent to the remote upstream entity.
+
+PSTLN-11062 [636988]
+
+eSocket.POS has been updated to resolve issues compatibility with active-active and some device drivers using the wait for ACK functionality.
+
+PSTLN-11700 [636797]
+
+The UpgradeManager service no longer fails to start if many 'upgrade files' need to be processed.
+
+PSTLN-9619 [636797]
+
+The eSocket.POS service no longer fails to start if eSocket.POS is configured to pre-initialize and automatically sign-on all configured terminals.
+
+PSTLN-10273 [636624]
+
+eSocket.POS has been updated to add support for gratuity amount prompting.
+
+PSTLN-11124 [636637]
+
+The "Processing transaction" prompt initiated by PipelineComponentWaitForAuth is no longer subjected to serial number validation checking.
+
+PSTLN-11689 [636451]
+
+Message Reason Code '9622 - EMV Approved After Online' has been deprecated and is now superseded by '1382 - EMV Approved After Online (Cryptogram Delivery To Host)'.
+
+A Message Reason Code of 9622 will now be replaced with 1382 in transaction advice (0220/0221) messages before they are sent to Postilion.
+
+PSTLN-11642 [635945]
+
+PipelineComponentStandIn now provides an extension point after advice generation and before injecting for processing.
+
+PSTLN-10737 [635505]
+
+Updated the Signature Capture pipeline component and ASignatureCapture logical device to add support for third checkbox.
+
+PSTLN-11440 [635149]
+
+PipelineComponentStandIn has been updated to replace optional parameters authorization ID code and Enable Authorization Advices with the named parameters.
+
+PSTLN-11333 [635024]
+
+The ICC tag 'ServiceCode' (tag 5F30) is now supported in ICC Request data.
+
+PSTLN-10718 [634328,634430]
+
+A pipeline component (PipelineComponentDeclineCompletion) has been added that can decline unlinked or duplicate completion messages (0220 and 0221) based on configuration.
+
+PSTLN-10273 [634295]
+
+Adding the ability for performing gratuity amount prompting to the API and updated the EspTransaction object of the XML interface to support receiving and sending the gratuity amount.
+
+PSTLN-10713 [634045, 634877]
+
+Updated the PipelineComponentPreSwipe and PipelineComponentLineItemDisplay components to support EMV reads during pre-swipe and scan-ahead.
+
+PSTLN-11189 [633912]
+
+The EMV component has been updated to correctly send the first ICC data for a force post advice when the EMV parameter 'TRANADV_USE_ICC2' is set to 0 or not set.
+
+PSTLN-11012 [633847]
+
+Updated the EMV pipeline component to no longer allow the 'EmvTransactionStateIndicator' structured data field in a 0220 to be overwritten with a null value from the linked 0100.
+
+PSTLN-10986 [633728]
+
+Updated the Signature pipeline component to no longer throw a NullPointerException for contactless transactions without Structured ICC Data.
+
+PSTLN-11022 [633705]
+
+Fixed an issue where the EMV component would incorrectly perform a second ICC interaction without performing a first ICC interaction when EMV component parameter 'TRANADV_USE_ICC2' was enabled.
+
+PSTLN-9496 [633428]
+
+The LineItemDisplay component has been updated not to return the exception trace in the response in case of XDeviceFailure error.
+
+PSTLN-10266 [633153]
+
+Hotcard matching is now performed when 'NIL' card sequence numbers are specified, and the postilion.esocketpos.AllowNullCSNMatchingForConfiguredHotcards property is set to 'true
+
+PSTLN-11083 [632889]
+
+Device drivers can now throw XDeviceDeclined exceptions indicating premature card removal.
+
+This will result in response code 17 and message reason code 9632.
+
+PSTLN-10949 [632766]
+
+Updated eSocket.POS to no longer raise an exception during in-flight cancellation checking when Retrieval Reference Number is unset set when using linking method RETRIEVAL_REF_NR.
+
+PSTLN-9911 [632755]
+
+The ICC tag 'AuthorizationCode' (tag 89) is now supported in ICC Response data.
+
+PSTLN-11060 [632694]
+
+Provide getter methods for DOL utility method to obtain tags and their lengths.
+
+PSTLN-10028 [632250]
+
+Enhanced the eSocket.POS currency utilities to look up a numeric currency code, given an alphabetic currency code.
+
+PSTLN-10902 [632031]
+
+Since field 53 - Security Related Control Information is right padded with null (0x00) characters, and a KSN (Key Serial Number) can end in one or more null characters, it’s impossible for eSocket.POS extensions to determine the length of the KSN.
+
+A new structured data tag KSN_LENGTH has been added that will contain the hex length (that is, twice the length in bytes) of the KSN present in field 53 - Security Related Control Information.
+
+PSTLN-10011 [631994]
+
+eSocket.POS has been updated to provide API access to EMV tag '5F30' (Service Code).
+
+PSTLN-10017 [631977]
+
+Improved the logic used by PipelineComponentPan to find the first authorization in an incremental authorization chain.
+
+PSTLN-10912 [631916]
+
+Added message reason code 1381 (Forced Transaction Acceptance) into eSocket.POS.
+
+PSTLN-10941 [631706]
+
+Recent changes to a method (getRefundProcessingMode) caused build issues with other applications that referenced it.
+
+The issue is now resolved.
+
+PSTLN-10796 [631409]
+
+eSocket.POS has been updated to support an additional option - 6 (Credit Offline Debit Online) for refund processing of EMV transactions.
+
+This option allows a refund transaction with PIN to be approved online by performing full processing (the same behavior as option 0) and without PIN to be approved offline after the first interaction with the device(the same behavior as option 1).
+
+eSocket.POS has also been updated to allow refund processing to be specified per AID by setting a value for the tag 'REFUND_PROCESSING' in the Custom Data. The refund processing specified at the AID level will supersede the value specified at the pipeline component level(PipelineComponentEMV)
+
+PSTLN-10861 [631309]
+
+When eSocket.POS receives an 'end line items' message and scan-ahead was enabled, it now stops accepting pre-swipe (scan-ahead) messages before the line item end processing is performed on the PED.
+
+PSTLN-10862 [631309]
+
+Enhanced pre-swipe interaction processing to prevent a transaction from starting while a card interaction is still being processed.
+
+PSTLN-10882 [631309]
+
+The outcome of pre-swipe callbacks and events are now reported in trace files.
+
+PSTLN-10883 [631309]
+
+Previously, the transaction would have been declined if an exception was thrown while populating transaction fields from pre-swiped card data.
+
+PSTLN-10720 [631136]
+
+A NullPointerException could be encountered from the Serial Number Validator if the device disconnects before being initialized.
+
+This has been rectified.
+
+PSTLN-10576 [631074]
+
+eSocket.POS has been updated with fixed denomination cashback support, which can be used to prompt the cardholder to select from a list of predefined cashback options.
+
+PSTLN-10796 [631041]
+
+Added a new parameter Default Signature Image Format to PipelineComponentSignatureCapture to customize the default format of the image returned to POS if no format was specified by the POS.
+
+PSTLN-9647, PSTLN-9904 [631016]
+
+Transactions are no longer incorrectly declined for the dual PED configuration (active-active mode) when the secondary PED disconnects.
+
+The transaction will continue to be processed by the connected active device.
+
+PSTLN-10734 [630953]
+
+Resolved issue where errors during image conversion could result in a response not being sent to the POS.
+
+PSTLN-10473, PSTLN-10583 [630881]
+
+eSocket.POS has been updated to not sanitize the PanReference structured data tag in the database if the transaction has a response code of 91.
+
+PSTLN-10605 [630611]
+
+The XMLInterface API has been updated to allow an EMV Form Factor Indicator of length 5 to 32 alpha numeric special characters.
+
+PSTLN-9535 [630609]
+
+Enhanced PipelineComponentAccount to use information both from the card and message while identifying a card as a Health Benefit card.
+
+Previously only the information from the card was used to identify a Health Benefit card.
+
+PSTLN-10302 [630517]
+
+Removed the namespace qualification from terminal document type definition (term.dtd) to bring it in line with our other products namely PosConnect and Office.
+
+PSTLN-9778 [630479]
+
+Reduced the strictness of TLV validation when evaluating Structured Data (field 127.22) for masking.
+
+The previous strict validator rejected valid values.
+
+PSTLN-10494 [630258]
+
+The DeviceCommunication class has been updated to allow device drivers to wait for an acknowledgement (ACK) message before sending a subsequent message.
+
+PSTLN-10055 [629658]
+
+The PosConnectSinkDriver will now perform the translation of the legacy PED block reason code received from PosConnect to the new PED block reason code introduced in PSTLN-9146.
+
+PSTLN-9648 [629504]
+
+PipelineComponentSignatureCapture has been updated to return the Signature in ASCII format if the POS has not specified the format and the PED has returned the Signature in ASCII format.
+
+Previously PipelineComponentSignatureCapture returned the signature in TIFF format if POS has not specified the format.
+
+PSTLN-10399 [629193]
+
+eSocket.POS has been updated to expose 5F24 Application Expiration Date as the property EmvApplicationExpiryDate within the API and XMLInterface’s EspTransaction response and EspInquiry response.
+
+PSTLN-10303 [628693]
+
+The Sleep utility has been updated to accurately sleep for the amount of time requested by a device driver.
+
+PSTLN-9819 [628871]
+
+eSocket.POS has been updated to indicate to device drivers if a default timeout value was applied to a prompt message request.
+
+PSTLN-10201 [628926]
+
+Added information on message response code 9769 - Invalid CVV to the user guide.
+
+PSTLN-9956 [628926]
+
+Fixed an issue where the advice response from the sink for an offline stand-in message overwrites the signature data stored in the structured data response in the database.
+
+PSTLN-10211 [628121]
+
+A previous change to PosCallbackDevice did not provide full backward compatibility for older ServusV patches.
+
+This has been fixed.
+
+PSTLN-9884 [627884]
+
+PipelineComponentLineItemDisplay will now return the details of the scanAheadDataPresent when POS sends a request to end the line display session.
+
+PSTLN-9876 [627625]
+
+PipelineComponentPreswipe can now be instructed to not display a welcome message when a pre-swipe is cancelled.
+
+PSTLN-10142 [627568]
+
+Updated the DTD for terminals to include a namespace.
+
+PSTLN-10091 [627507]
+
+Signature Capture component has been updated to save the response message with signature data using the current transaction state.
+
+This ensures that a signature based transaction advice in the store and forward queue is not updated in the database with a incorrect state.
+
+PSTLN-10051 [627513]
+
+Updated the documentation for the P2PESecurity Pipeline Component detailing the component’s limitations.
+
+PSTLN-7171 [627481]
+
+PosCallbackDevice has been updated such that the logical devices of PosCallbackDevice can be called directly without extending PosCallbackDevice itself.
+
+This change is backwards compatible.
+
+PSTLN-9523 [627219]
+
+A 'custom_data' column has been added to the esp_device_config table, for use by custom components.
+
+PSTLN-9868, PSTLN-9871 [626765]
+
+PipelineComponentPreswipe can now be instructed to not display a welcome message when it stops listening for a pre-swipe/scan-ahead.
+
+PipelineComponentLineItemDisplay now makes use of this functionality when it ends a line display session.
+
+PSTLN-9146 [626543]
+
+New message reason codes have been assigned to P2PE block events.
+
+P2PE block events will no longer use the message reason codes reserved for customization.
+
+Same changes have been made to PosConnect, it is recommended that both product be upgraded to avoid any inconsistencies.
+
+PSTLN-8260 [625720]
+
+Config Agent now supports "SELECT" statements in SQL scripts downloaded from ConfigServer.
+
+The output of the statement(s) will be saved to a file in the directory specified by the "postilion.esocketpos.ConfigAgentSqlQueryOutputDir" property.
+
+PSTLN-9598 [625706]
+
+The AVS Pipeline Component has been updated to accept an optional named parameter EXCL_ACCS that can be configured to exclude transactions with these account types from being prompted for address verification data.
+
+PSTLN-9611 [625523]
+
+eSocket.POS Device Manager has been updated to support the provision of a fallback to magstripe reason by the device driver.
+
+Device driver can now specify whether fallback to magstripe is due to device failure, ICC transaction failure, no supported applications, or card retries exceeded.
+
+PSTLN-9446 [624902]
+
+PipelineComponentCvv2 has been updated to decline a transaction with a message response code of 9769 when the length of the manually entered CVV2 does not match the CVV2 length stipulated by the card.
+
+PSTLN-9497 [624616]
+
+PipelineComponentPan has been updated to force salt check values for hotcard data to a length of 6.
+
+This is done by either taking the leading characters (when this length is exceeded) or pre-pending zeroes (when falling short of this length).
+
+PSTLN-9191 [624511]
+
+Updated PipelineComponentEMVConfig to throw an error if EMV File version was not provided by the upstream entity for a new CapK download file.
+
+PSTLN-9483 [624406]
+
+PipelineComponentEmvConfig has been updated to parse a status message parameter other than 999999.
+
+PSTLN-9073 [624371, 626562]
+
+PipelineComponentEmv will now attempt to inject field 4 (Amount Transaction) and field 49 (Currency Code Transaction) if they are not present (or if field 4 is set to zero) before sending a timeout reversal.
+
+PSTLN-9466 [624350]
+
+Added a new pipeline component called Decline Referral which is responsible for declining any referred responses for contactless card transactions.
+
+The Generate Referral component has been modified to not generate referral responses for contactless card transactions.
+
+This is to comply with the mandate issued by the major card brands discouraging referred transaction response on contactless cards.
+
+PSTLN-6798 [624314]
+
+Improved validation of hexadecimal tagged TLV strings during deserialization.
+
+PSTLN-8619 [624086, 630079]
+
+Updated the eSocket.POS device manager to support 'option' type generic prompting.
+
+Updated the eSocket.POS pipeline to support transaction cancellation when the XDeviceDeclined exception is handled by a pipeline component.
+
+PSTLN-9342 [623784]
+
+The InformationServer now provides the ability to retrieve a specific transaction from the database when given a transaction number.
+
+PSTLN-9194 [623242]
+
+The class loader in the upgrade framework now also loads the packages of the classes that it loads.
+
+This addresses an issue that caused the rollback of patches to fail.
+
+PSTLN-7426 [623625]
+
+eSocket.POS has been updated to decline the transaction when no Luhn check result is received from the pin pad, whilst in P2PE or VeriShield mode, if the parameter DECLINE_NULL_P2PE_LUHN_CHECK is set to "1" (true) for PipelineComponentPan.
+
+This parameter is "0" (false) by default.
+
+PSTLN-9175 [622177]
+
+ConfigAgent previously failed to start on DB2 as it uses default values for server name/port for database connection.
+
+This has been updated to default to the properties provided in the connection URL or to default to the driver-specific default values when no details were provided in the connection URL.
+
+PSTLN-9172 [622177]
+
+DatabaseInstaller verbose mode previously disables the named parameters.
+
+This has been updated to not disable the named parameters when they are provided.
+
+PSTLN-9126 [622177]
+
+Named parameters from command-line were previously not used by the DatabaseInstaller.
+
+This has been updated to use the named parameters if both the server_name and server_port properties are provided.
+
+PSTLN-9116 [622124]
+
+PipelineComponentEMV will no longer throw a NullPointerException when only named parameters are configured for the component.
+
+PSTLN-8798 [621897]
+
+Fixed a pre-swipe issue that could cause pipeline components to prompt for a card read even though a card read had already taken place.
+
+PSTLN-8754 [621551]
+
+Updated eSocket.POS to allow extensions to access and update the transaction information cache.
+
+This allows extensions to take a snapshot of the current transaction state and use it in a subsequent transaction to enable transaction flows that span multiple messages.
+
+PSTLN-7470 [621479]
+
+Updated ComponentTranStoreCleaner to log an event upon successful execution.
+
+PSTLN-8913 [621188]
+
+Enhanced PipelineComponentSignature to allow plugins and extensions to modify the Signature requirement of CvmResults.
+
+PSTLN-8826 [621041]
+
+The DualSink now allows plugins and extensions to access its active RemoteSink entity.
+
+PSTLN-7712 [618175]
+
+Added CRC support to Device End Point Filter.
+
+PSTLN-8184 [620959]
+
+Added the user parameter 'TRANADV_USE_ICC2' to the EMV component to determine whether or not to use the second ICC data for a declined transaction advice (0220/0221) message.
+
+PSTLN-8781 [620120]
+
+eSocket.POS has been updated to expose 9F6E - Form Factor Indicator and 9F7C - Customer Exclusive Data as the properties EmvFormFactorIndicator and EmvCustomerExclusiveData within the API and XMLInterface’s EspTransaction response and EspInquiry response.
+
+PSTLN-8845 [620119]
+
+Updated eSocket.POS to log an event when the terminal is blocked or unblocked.
+
+PSTLN-8630 [619870]
+
+Updated device communications to support device implementations providing message-specific logic for the intervals required between messages to the device.
+
+PSTLN-8667 [619621]
+
+Updated PipelineComponentEMV to set the Message Reason Code (Field 56) to 9620(EMV_OFFLINE_APPROVE) in the upstream request message, when the transaction is approved offline.
+
+PSTLN-7139 [619581]
+
+The device SDK now allows device drivers to be notified whether or not Scan Ahead has been enabled when a line display session is initiated.
+
+PSTLN-8731 [619516]
+
+A new value related to merchant override was added to the Authorization Profile - field 127.6.
+
+PSTLN-8405 [618998]
+
+Previously, a SQLException indicating a syntax error may have been thrown during terminal initialization when configured to use online CA public keys (CAPKs).
+
+PSTLN-8301 [618693]
+
+The following EMV-related Structured Data fields are now copied from the original transaction into an 0420 reversal request: EmvTransactionStatusInformation, EmvApplicationVersionNumber, EmvApplicationLabel, EmvApplicationPreferredName, EmvAdditionalTerminalCapabilities, EmvIssuerCountryCode, EmvApplicationPriorityIndicator, EmvTransactionTime, EmvIssuerCodeTableIndex, StartDate and AvailableOfflineSpendingAmount.
+
+PSTLN-8375 [618451]
+
+Introduced a new property, postilion.esocketpos.pipelinecomponentconfirm.ShouldDisplayNegativeAmountsForCreditTransactions, that can be set to 1 to enable the Confirm pipeline component to send a negative amount for credit transactions to the pin pad, through the device driver.
+
+This property is disabled by default to retain backwards compatibility.
+
+PSTLN-8329 [618492]
+
+eSocket.POS has been updated to expose 9F40 - Additional Terminal Capabilities, 5F28 - Issuer Country Code, 87 - Application Priority Indicator, and 9F21 - Transaction Time as the properties EmvAdditionalTerminalCapabilities, EmvIssuerCountryCode, EmvApplicationPriorityIndicator and EmvTransactionTime respectively within Field 127.22 - Structured Data, and the API and XMLInterface’s EspTransaction response and EspInquiry response.
+
+PSTLN-8435 [618395, 618732]
+
+Enhanced the application to allow the persistence of transactional data in the sink driver.
+
+PSTLN-8087 [618373]
+
+When a device reboots with eSocket.POS in Server SAP mode and a new connection is established, ESP is now informed of the disconnection and reconnection instead of just regarding the connection as continuously active.
+
+PSTLN-8411 [618340]
+
+Adding a system property prefix that can be used to configure fallback per AID.
+
+PSTLN-7670 [617616]
+
+PipelineComponentSignatureCapture previously populated field 2 with a masked PAN when P2PE was enabled.
+
+Now the card data fields 2, 14, 35 and 45 for 0620 messages are no longer set when P2PE is enabled.
+
+PSTLN-8184 [617197]
+
+Previously, if a 0100 message was declined offline, a 0220 message linked to the original 0100 message would contain ICC data from the 1st ICC interaction.
+
+This has been corrected and the 0220 message will now contain ICC data from the 2nd ICC interaction.
+
+PSTLN-8175 [617039]
+
+Updated the EMV pipeline component to support cash withdrawal.
+
+PSTLN-8103 [616899]
+
+Fixed an issue that caused incremental updates of device configuration to fail.
+
+PSTLN-8057 [616893]
+
+Corrected an issue where the RELAX_TRACK2_VALIDATION parameter was not being applied to administrative requests.
+
+PSTLN-5903 [616863]
+
+Added a configurable property 'USE_LOOKUP_PEM' which, when set to '1', eSocket.POS may send the message containing CardDataInputMode in PosDataCode (Field 123, position 7) and PAN Entry Mode (Field 022, positions 1 & 2) indicating that the PAN was automatically entered by the system using the original transaction from the storage server. PAN Entry Mode may be set to '82' (auto-entry via server) and the CardDataInputMethod in PosDataCode may be set to '1' (manual) if the PAN from the original transaction was used.
+
+PSTLN-7542 [616375]
+
+eSocket.POS has been updated to support the ability to re-bind to a port even though it is in a TIME_WAIT state.
+
+PSTLN-7721 [616223]
+
+The ability to filter on the database state and message type has been added to the functionality that searches for original transactions.
+
+PSTLN-7948 [615997]
+
+Added a configurable property 'postilion.esocketpos.RaiseLegacyCardReadEvent' which, when set to true, raises the PROMPT_INSERT_CARD event instead of the PROMPT_PRESENT_CARD event when a card read is performed on a contactless-enabled device. Please consult the user guide for details on how to use the property.
+
+PSTLN-7876 [615519]
+
+Updating PipelineComponentEMV to include all ICC Data fields that are present for contactless magstripe transactions.
+
+PSTLN-7711 [615471]
+
+Corrected an issue where the RKD Manager Pipeline Component incorrectly reported a successful key load when the confirmation data indicated a failure.
+
+PSTLN-7779 [615321]
+
+Support has been added to facilitate waiting for the card to be removed from the reader after concluding a non-contactless EMV transaction.
+
+This functionality requires driver support and can be enabled by adding the Wait For Card Removal component to the pipeline.
+
+PSTLN-6441 [615285, 616165, 618542, 619039, 619161]
+
+eSocket.POS has been updated to support running on Java 8.
+
+As of this version of Java, the ODBC-JDBC Bridge driver has been removed.
+
+PSTLN-7804 [615060]
+
+Fixed an issue where eSocket.POS' internal EMV Application Identifier (AID) lookup functionality did not correctly handle a null AID value.
+
+PSTLN-5815 [615060]
+
+Enhanced eSocket.POS exception handling for displaying event description for stream formatter exceptions.
+
+PSTLN-7714 [614115]
+
+Updated APipelineComponent to expose the pipeline component class simple name.
+
+PSTLN-7516 [614682]
+
+Fixed an issue where the LateFallBack and LateFallForward pipeline components would not save the response to the transaction injected into the transaction engine when late fallback and late fallforward occurred, respectively.
+
+PSTLN-7963 [611923]
+
+Added MultiSink functionality so that eSocket.POS can maintain multiple connections to multiple upstream entities.
+
+PSTLN-7632 [614361]
+
+Disconnect events are no longer ignored in the case of synchronous messages with long timeout
+
+PSTLN-7605 [614146]
+
+A new pipeline component, ComponentDirectoryCleaner, has been added. This component is optional, and it is used to remove old files from specified directories.
+
+PSTLN-7460 [614104]
+
+The PipelineComponentEMV has been updated to include the AOSA (Available Offline Spending Amount) in the decline response message provided that AOSA is available for the declined transaction.
+
+PSTLN-7529 [614025, 614961]
+
+eSocket.POS has been updated to allow smartcard appropriate operator prompting to be used for contactless transactions for backward compatibility.
+
+PSTLN-7691 [613646]
+
+eSocket.POS has been enhanced to reduce the risk of NullPointerException occurrences when logging to the trace file.
+
+PSTLN-6824 [613641]
+
+Updated eSocket.POS' internal EMV Application Identifier (AID) lookup functionality to perform the AID lookup using only the AID when the Application Version Number of the AID is not available/provided.
+
+PSTLN-7323 [613592]
+
+Enhanced the code that device drivers use for device communication, to ensure that a configurable amount of time has elapsed since the last message was sent or received before sending a new message to the device.
+
+PSTLN-7591 [613115]
+
+Previously, a null pointer exception would be thrown at startup if the ssl-protocols parameter was not set for the eSocket.POS TCP SAP Factory, and a client SAP was retrieved from it. This issue has been resolved.
+
+PSTLN-7540 [612734]
+
+Fixed an issue where the Config Agent HTTP client would trace an erroneous error message upon a successful upload of feedback files.
+
+PSTLN-7081 [612554]
+
+Fixed an issue where TCP/IP Server SAP configuration parameters were incorrectly being retrieved from the 'setup_data' column in the 'esp_device_config' table, instead of the 'params' column.
+
+PSTLN-7450 [612227]
+
+Fixed a NullPointerException and an ArrayIndexOutOfBoundsException that can occur when ConfigAgent downloads SQL files from ConfigServer.
+
+PSTLN-7099 [611963]
+
+Enhanced the QueueOrderingGateway so that it can be extended with a custom Queue Listener.
+
+PSTLN-7444 [612047]
+
+Added SDK interface to allow custom components to obtain a description of the request and response pipelines.
+
+PSTLN-70304, PSTLN-5428 [611810]
+
+An extension point has been added to eSocket.POS to provide extensibility for the re-enqueueing of advices.
+
+PSTLN-7335 [611716]
+
+Fixed an issue with refund processing mode '5' (Full processing for contactless transactions) incorrectly populating ICC data for contact refunds.
+
+PSTLN-7341 [611364]
+
+The Receipt Printer pipeline component has been updated to apply receipt replacements (from 127.22.ReceiptReplacements) as literal text, instead of treating strings as regular expressions.
+
+PSTLN-7297 [611056]
+
+The Receipt Printer pipeline component has been updated to correctly apply receipt replacements (from 127.22.ReceiptReplacements) to multiple receipts.
+
+PSTLN-6441 [611063]
+
+Added TLS v1.1 and TLS v1.2 support.
+
+PSTLN-7039 [610913]
+
+Added a new refund mode ('5' - Full processing for contactless transactions) to the EMV Component to ensure contactless EMV processing is performed for contactless refunds using a card or consumer device.
+
+PSTLN-7000 [610887]
+
+eSocket.POS now supports the provision of a TransactionEngine extension, and access to the request and response Pipeline and its Components, to an eSocket.POS extension.
+
+PSTLN-5647 [610866]
+
+Fixed a compatibility issue with existing Message Front-ends.
+
+PSTLN-6163 [609638]
+
+eSocket.POS now supports receipt printing. The receipt printing logic is driven by a new Receipt Printer pipeline component, while the format and layout of receipts are defined using SRSL (Structured Receipt Scripting Language).
+
+PSTLN-5647 [609114]
+
+eSocket.POS now correctly supports multiple message front-ends through the Multi-Source Front-End configuration.
+
+PSTLN-6817 [608802]
+
+eSocket.POS can now be configured to act as a server SAP for device connections.
+
+This allows devices to make client connections to eSocket.POS.
+
+PSTLN-4720, PSTLN-5686 [608784]
+
+Fixed an issue where malformed sensitive ISO fields were displayed in the logs.
+
+PSTLN-6132 [608358, 608571]
+
+EspInquiry now supports the field ReceivingInstIdCode.
+
+PSTLN-6256 [608127, 608353]
+
+Added mark-ups in SignatureScrollableText to allow new lines (U+000A) and carriage returns (U+000D).
+
+PSTLN-6416 [607710]
+
+Fixed an issue where the mask sensitive data Card Profile property did not get updated for incremental downloads. It did however get updated for full downloads.
+
+PSTLN-5811 [607690]
+
+eSocket.POS will now include the second cryptogram data in timeout reversal messages.
+
+PSTLN-5874 [607608]
+
+Refactored PipelineComponentSignature to be more cleanly extended for use with other message types.
+
+PSTLN-5505 [607598]
+
+Improved LineItem and Pre-Swipe processing.
+
+PSTLN-6623 [607598]
+
+Fixed an issue where PipelineComponentLineItemDisplay was throwing a NullPointerException.
+
+PSTLN-6162 [607592]
+
+Added additional support for U.S. Common Debit AID and AID Selection Methods.
+
+PSTLN-6547 [607336, 627142]
+
+Support has been added for retrieving information such as model, serial number and firmware version from a device for P2PE certification.
+
+PSTLN-6450 [606905]
+
+Fixed an issue where the Structured Data flags "Sensitive" and "PersistUntilAuthorized" did not mask the XML message intercepting in the traces.
+
+PSTLN-6200 [606822]
+
+Fixed an issue where an additional card read was incorrectly requested during a Pre-swipe contactless magstripe transaction.
+
+PSTLN-5935 [606322]
+
+Updated check processing to support reading the MICR line using the CMC-7 font, as required by major European countries.
+
+PSTLN-5213 [605627, 606140]
+
+eSocket.POS has been updated to provide support signature capture over multiple requests displaying additional text.
+
+PSTLN-6057 [603236]
+
+PipelineComponentPan has been updated to set the POS Condition Code in 0220, 0400 and 0420 messages to the value in the original transaction, if the POS Condition Code and POS Data Code are both not present and the original transaction exists in the database.
+
+PSTLN-5596[602100]
+
+Fixed an issue in eSocket.POS where the POS Entry Mode’s Pin Entry Capability was not set consistently for standalone advices.
+
+PSTLN-5512[602100]
+
+Fixed an issue in eSocket.POS where the POS Data Code was not being set correctly for contactless standalone advices.
+
+PSTLN-5507[601684]
+
+eSocket.POS has been updated to support Contactless High Value Payments.
+
+PSTLN-9036[601064]
+
+eSocket.POS has been updated to support EMV file downloads to the new table 'esp_capks_online' in the PipelineComponentEmvConfig pipeline component.
+
+PSTLN-5667[600896]
+
+eSocket.POS has been updated to support the sending of store-and-forward queue messages only when the POS application has initialized the terminal.
+
+This functionality is configurable via a system property and is disabled by default.
+
+PSTLN-5477, PSTLN-5478, PSTLN-5205, PSTLN-5102, PSTLN-5511 [600473]
+
+eSocket.POS has been updated to support a non-numeric subtotal value for the Line Item Display Item callback.
+
+PSTLN-5507 [598255]
+
+Support has been added for FallForward functionality.
+
+PSTLN-5274 [599395]
+
+Support has been added for the retrieval of the EMV kernel version number from a device.
+
+PSTLN-5366 [598608]
+
+Support has been added for EMV file downloads using a new pipeline component, PipelineComponentEmvConfig.
+
+PSTLN-5037 [597011]
+
+eSocket.POS has been updated to utilize the AID partially matched with the highest priority device provided AID if an exact matching AID is not found during AID selection.
+
+PSTLN-4575 [596858]
+
+Added PipelineComponentP2PESecurity to allow prevention of transactions by blocking of the card reader in cases where a security breach may have occurred.
+
+PSTLN-4845 [593239]
+
+Fixed an issue in eSocket.POS where the VeriShield register device functionality would break at the PipelineComponentExpDate.
+
+PSTLN-4728 [593167]
+
+Fixed an issue in eSocket.POS where an infinite resync loop was created when downloading RSA certificates from PosConnect.
+
+PSTLN-4782 [592150, 592289]
+
+Added functionality to retrieve EMV refund processing mode from Device SDK.
+
+PSTLN-4781 [592089, 592151, 592153, 592297]
+
+Updated the Prompts pipeline component with a new parameter, SEND_UPSTREAM, to determine which prompting messages to send upstream.
+
+PSTLN-4538 [591691]
+
+Updated eSocket.POS to cater for the new AID type and CVM Required Limit AID parameters, as well as the AID Selection Method Terminal Profile parameter.
+
+The associated U.S. Common Debit AID and AID Selection Methods feature is now also supported.
+
+PSTLN-4605 [591685]
+
+Fixed an issue where eSocket.POS would not retrieve the expiration date from the device driver for 0600 AVS transactions when VeriShield encryption is in use.
+
+PSTLN-3881 [589087]
+
+Fixed an issue where eSocket.POS would incorrectly log an exception during transactions if a device group was configured in esp_classes but no PED was connected.
+
+PSTLN-3746 [589074]
+
+Fixed issue in EMV pipeline causing non VISA contactless transactions to fail.
+
+PSTLN-4317 [588368]
+
+Fixed instances in eSocket.POS where JDBC connections where not being closed properly.
+
+PSTLN-3825 [587376]
+
+EspTransaction has been updated to allow the ReceivingInstIdCode to be set mirroring that of EspMerchandise.
+
+PSTLN-4101 [587238]
+
+eSocket.POS was updated to handle unexpected exceptions from the device driver during the initial PED interaction.
+
+PSTLN-3883 [587238]
+
+Fixed an issue where eSocket.POS would seem to hang if 2 PEDs were configured and both were disconnected when a transaction was processed.
+
+eSocket.POS was incorrectly waiting for more data to be placed on the device interaction queue.
+
+DM-58475 [585072]
+
+eSocket.POS has been updated to support the following:
+
+Additional information items on the line item display form.
+
+Dynamic text on the signature capture form.
+
+A combination line item display and signature capture form.
+
+PSTLN-3698, PSTLN-3464 [584823]
+
+Added support for remote properties when configuring the Log4j logging framework.
+
+Shortened the parameters LOG_CONNECTION_EVENTS, ADVICES_PER_SINK_SWAP and SINK_AA_MODE to allow for configuration via ConfigServer.
+
+PSTLN-3546, PSTLN-3341 [584513]
+
+Updated the Java and XML API’s to support the PersistUntilAuthorized Structured Data flag.
+
+Also, removed the PanReference tag from the restricted internal reference list which will allow the POS to set this value.
+
+PSTLN-3710 [583942]
+
+Updated the DeviceManager to raise a new PROMPT_GENERIC event when a generic prompt is sent to the device.
+
+PSTLN-3389 [582857]
+
+Updated RemoteSink so that, when RemoteSink operates within the Active/Active mode, advices are swapped to the alternate sink when the current sink has lost connectivity to the upstream Realtime system.
+
+PSTLN-3054 [582857]
+
+Updated RemoteSink so that both connection and disconnection events can be logged to the event log.
+
+A new parameter LOG_CONNECTION_EVENTS can now be used to direct connection event logging to the event log in addition to the trace.
+
+The parameter LOG_DISCONNECT_EVENTS has been discontinued.
+
+PSTLN-3054 [581908]
+
+Fixed an issue with RemoteSink, where notifications of disconnect events are only logged to the trace.
+
+This behavior has been changed and a new parameter LOG_DISCONNECT_EVENTS can now be used to direct logging to the event log in addition to the trace.
+
+PSTLN-3389 [581908]
+
+Fixed an issue with RemoteSink, where, when the RemoteSink operates within the Active/Active mode, advices are incorrectly discarded after multiple sink swap attempts.
+
+This behavior has been changed and a new parameter ADVICES_PER_SINK_SWAP can now be used to control the number of retries before the advice is swapped onto the alternate RemoteSink.
+
+In addition, advices will not be discarded due to repeated switching between sinks, and the only mechanism that will allow advice abandonment is the existing implementation of resend windows.
+
+PSTLN-3389 [581249]
+
+Fixed an issue with DualSink and RemoteSink, where settlement was impacted when linked transactions get stuck in the original Sink Node’s SAF.
+
+In the case where such sinks are connected to Active/Active Realtime systems, eSocket.POS will now route the linked transactions to whatever sink is currently active.
+
+PSTLN-7734 [580063]
+
+Fixed an issue with image conversion of signature data retrieved from peds causing a division by 0 exception.
+
+PSTLN-2745 [579538, 579844, 579860]
+
+Fixed an issue where an eSocket.POS installation that has been configured to use a shared sap, will then generate inconsistent tracing for message encryption.
+
+D106-12-014434 [578877]
+
+Added support for generic prompt processing.
+
+PSTLN-2904 [577626]
+
+Fixed an issue with DualSink, where if there was a transaction stuck in Sink1’s store and forward queue because Sink1 was offline, Sink1 didn’t reconnect immediately when it became available.
+
+PSTLN-1580 [576658]
+
+Fixed an issue where, during the initialization process, thread deadlocks were occurring which prevented eSocket.POS from initializing successfully.
+
+PSTLN-2703 [575754, 575859]
+
+Fixed an issue to perform proper checking when determining whether to set the rid contact/contactless fields.
+
+PSTLN-2535 [574879]
+
+Fixed an issue in the Transaction Engine where the request message is cloned in the Device Manager only after the first pipeline component in the request pipeline has processed the request.
+
+PSTLN-2318 [573622]
+
+Fixed an issue where the current transaction referenced itself when DualSink sent a reversal and retransmits.
+
+D106-12-014422 [573558]
+
+Added the Sensitive attribute to the Esp:StructuredData element allowing individual fields to be masked in the trace.
+
+D106-12-014374 [573535]
+
+Fixed a cross-site scripting vulnerability in the HttpClient class where arbitrary script HTML could be embedded in the trace.
+
+PSTLN-2418 [572430, 572453, 572777]
+
+Fixed an issue where an empty string value is persisted to the esp_classes table for parameters, during an incremental load instead of a NULL value.
+
+Full loads already perform the conversion from empty string to NULL value.
+
+PSTLN-2326 [572285]
+
+Fixed an issue where a NumberFormatException Error was thrown by the Signature pipeline component when the parameter value in the database is an empty string.
+
+PSTLN-2252 [572078]
+
+Fixed an issue where the incorrect PAN entry mode and POS data code are set during completions of Incremental Authorizations.
+
+PSTLN-2251 [571922, 571926]
+
+Fixed an issue where a completion done on one terminal can’t be linked to an authorization done on a different terminal.
+
+PSTLN-2254 [571922, 571926]
+
+Fixed an issue where the original transaction for the reversal, can’t be found if the original transaction is processed by a different terminal id with higher tran_nr.
+
+PSTLN-1987 [569313]
+
+Fixed an issue where a NullPointerException is thrown when a non-existent port is closed during the initialization process.
+
+D106-12-014376 [568021]
+
+The following changes were made to support SEPA-FAST related amount validations:
+
+Added a new message reason code 9267 to indicate that the transaction amount is below the specified amount limit
+
+Changed the privacy of a few methods in Amount pipeline component to allow reuse by other eSocket.POS plug-in modules
+
+DM-55155 [561417]
+
+The API now provides a method to check whether a transaction is in flight in eSocket.POS for a specific terminal.
+
+DM-50908 [566085]
+
+Added support for multiple source entities in eSocket.POS.
+
+This change introduces a new flag to the EspRun service, -msfe, which will result in eSocket.POS initializing multiple source interfaces.
+
+The source interfaces are specified in the eSocket.POS properties file.
+
+D106-12-014363 [565580]
+
+Updated eSocket.POS SDK to support multiple languages on the PED.
+
+D106-12-011977 [561120,563976,572071]
+
+eSocket.POS was updated with the following changes to support multi-application cards:
+
+Provided the ability to rank the list of AIDs that is configured for a terminal by adding a priority field.
+
+Added an Auto AID Selection flag to allow for an option to enable automatic selection of application instead of the default customer selection.
+
+PSTLN-927 [563441]
+
+Updated documentation to reflect functionality implemented in PipelineComponentPan for manual pan entry on serial number validation failure.
+
+PSTLN-929 [563096]
+
+ExtractConfigToXML has had its SQL statements fixed.
+
+PSTLN-807 [559363]
+
+Auto reversals on MDD Tills fixed when the response message cannot be saved to the database.
+
+PSTLN-926 [557715]
+
+RPS Limit has been changed to a string to allow for larger than integer values.
+
+DM-45430 [555333,555352]
+
+Added a new pipeline component - PipelineComponentDetokenize to detokenize a tokenized request message.
+
+For all requests containing token IDs (set in field 127.22.CardToken) and dummy/ghosted PANs, the dummy/ghosted PAN will be retrieved and replaced with the PAN corresponding to the token ID.
+
+5. Known issues
+There are no known issues in this release.
+
+6. Installation instructions
+See the "Using eSocket.POS Installer Utility" topic in the eSocket.POS 3.0 User Guide for detailed instructions.
+
+7. Upgrade and rollback instructions
+8. New or changed technical information
+The following changes have been introduced with the eSocket.POS 3.0 release:
+
+The "Windows event log" log driver is no longer supported from this release.
+If you have this configured in the properties file, you must update it to use a text file for event logging by setting the postilion.esocketpos.util.Log4j property.
+
+The standard logging tool now makes use of an updated Log4J library, and the properties for the Log4J library has been updated.
+Refer to the "Event logging" topic in the eSocket.POS User Guide for the updated Log4J configuration properties.
+
+The minimum JRE runtime is now 1.8 from this release.
+You must upgrade to the minimum required JRE version if you are still using a version older than 1.8.
+
+Appendix A: Previous release fixes
+Not applicable since this is the first release of eSocket.POS 3. Future releases of eSocket.POS 3 will list previous-release fixes here.
+
+Last updated 2021-04-26 22:07:24 +0200
