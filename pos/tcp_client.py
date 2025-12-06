@@ -56,6 +56,29 @@ class PosTcpClient:
             self.close()
             raise
 
+    def send_xml_collect(self, xml_payload: str, stop_predicate) -> list[str]:
+        """
+        Send XML and collect multiple frames until stop_predicate(xml_text) is True.
+        Returns list of XML strings in the order received.
+        """
+        data = xml_payload.encode("utf-8")
+        frame = self._build_frame(data)
+        self._connect()
+        responses: list[str] = []
+        try:
+            self._sendall(frame)
+            while True:
+                resp_bytes = self._recv_frame()
+                xml_text = resp_bytes.decode("utf-8")
+                responses.append(xml_text)
+                if stop_predicate(xml_text):
+                    break
+            return responses
+        except (OSError, socket.timeout) as exc:
+            logger.error("Socket error during collect, closing connection: %s", exc)
+            self.close()
+            raise
+
     def _sendall(self, data: bytes) -> None:
         assert self.sock is not None, "Socket not connected"
         self.sock.sendall(data)

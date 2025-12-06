@@ -16,12 +16,19 @@ from pos.xml_codec import (
 
 logger = logging.getLogger(__name__)
 
+
 def _format_stan(stan: int) -> str:
     return f"{stan:06d}"
 
 
 def _format_rrn(rrn: int) -> str:
     return f"{rrn:012d}"
+
+
+def _is_terminal_response(xml_text: str) -> bool:
+    parsed = parse_response(xml_text)
+    element = parsed.get("element") or ""
+    return element.endswith("Transaction") or element.endswith("Error") or element.endswith("Admin")
 
 
 class PosService:
@@ -140,8 +147,10 @@ class PosService:
             retrieval_ref=rrn_str,
         )
         try:
-            resp_xml = self.client.send_xml(xml)
-            parsed = parse_response(resp_xml)
+            responses = self.client.send_xml_collect(xml, _is_terminal_response)
+            final_xml = responses[-1]
+            events = [parse_response(r) for r in responses[:-1]]
+            parsed = parse_response(final_xml)
             self._log_journal(
                 stan=stan,
                 rrn=rrn,
@@ -150,10 +159,10 @@ class PosService:
                 currency_code=self.currency_code,
                 parsed=parsed,
                 raw_request=xml,
-                raw_response=resp_xml,
+                raw_response=final_xml,
                 reversal=False,
             )
-            return parsed | {"raw_xml": resp_xml, "timeout": False}
+            return parsed | {"raw_xml": final_xml, "timeout": False, "events": events}
         except socket.timeout:
             logger.warning("Transaction timed out, sending reversal: %s", txn_type)
             self._log_journal(
@@ -174,7 +183,85 @@ class PosService:
                 amount_minor=amount_minor,
                 extended_type=extended_type,
             )
-            return reversal_resp | {"timeout": True}
+            return reversal_resp | {"timeout": True, "events": []}
+
+    def confirm_transaction(
+        self,
+        transaction_id: str,
+        amount_minor: int,
+        currency_code: Optional[str] = None,
+        txn_type: str = "PURCHASE",
+    ) -> Dict[str, Any]:
+        """
+        Confirm a previous transaction (MessageType=CONFIRM) using the original TransactionId.
+        """
+        stan_int = int(transaction_id)
+        stan_str = _format_stan(stan_int)
+        rrn = next_stan_rrn()[1]  # allocate an rrn for journaling
+        xml = build_transaction(
+            txn_type,
+            self.terminal_id,
+            stan_str,
+            amount_minor,
+            currency_code or self.currency_code,
+            message_type="CONFIRM",
+        )
+        responses = self.client.send_xml_collect(xml, _is_terminal_response)
+        final_xml = responses[-1]
+        events = [parse_response(r) for r in responses[:-1]]
+        parsed = parse_response(final_xml)
+        self._log_journal(
+            stan=stan_int,
+            rrn=rrn,
+            txn_type=f"CONFIRM-{txn_type}",
+            amount_minor=amount_minor,
+            currency_code=currency_code or self.currency_code,
+            parsed=parsed,
+            raw_request=xml,
+            raw_response=final_xml,
+            reversal=False,
+        )
+        return parsed | {"raw_xml": final_xml, "events": events}
+
+    def reverse_transaction(
+        self,
+        transaction_id: str,
+        amount_minor: int,
+        currency_code: Optional[str] = None,
+        txn_type: str = "PURCHASE",
+        extended_type: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """
+        Send a reversal for a prior transaction using its TransactionId and amount.
+        """
+        stan_int = int(transaction_id)
+        stan_str = _format_stan(stan_int)
+        rrn = next_stan_rrn()[1]  # allocate rrn for journaling
+        xml = build_transaction(
+            txn_type,
+            self.terminal_id,
+            stan_str,
+            amount_minor,
+            currency_code or self.currency_code,
+            extended_type=extended_type,
+            reversal=True,
+        )
+        responses = self.client.send_xml_collect(xml, _is_terminal_response)
+        final_xml = responses[-1]
+        events = [parse_response(r) for r in responses[:-1]]
+        parsed = parse_response(final_xml)
+        self._log_journal(
+            stan=stan_int,
+            rrn=rrn,
+            txn_type=f"REVERSAL-{txn_type}",
+            amount_minor=amount_minor,
+            currency_code=currency_code or self.currency_code,
+            parsed=parsed,
+            raw_request=xml,
+            raw_response=final_xml,
+            reversal=True,
+        )
+        return parsed | {"raw_xml": final_xml, "events": events, "reversal": True}
 
     def _send_reversal(
         self,

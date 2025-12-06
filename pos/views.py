@@ -70,19 +70,16 @@ def reversal(request: HttpRequest):
     if (resp := _require_post(request)):
         return resp
     payload = _parse_json(request)
-    required_keys = {"txn_type", "stan", "rrn", "amount_minor"}
+    required_keys = {"transaction_id", "amount_minor", "currency_code"}
     if not required_keys.issubset(payload):
-        return JsonResponse({"error": "txn_type, stan, rrn, amount_minor required"}, status=400)
+        return JsonResponse({"error": "transaction_id, amount_minor, currency_code required"}, status=400)
     return JsonResponse(
-        service.reversal(
-            {
-                "txn_type": payload["txn_type"],
-                "stan": int(payload["stan"]),
-                "rrn": int(payload["rrn"]),
-                "amount_minor": int(payload["amount_minor"]),
-                "currency_code": payload.get("currency_code"),
-                "extended_type": payload.get("extended_type"),
-            }
+        service.reverse_transaction(
+            transaction_id=str(payload["transaction_id"]),
+            amount_minor=int(payload["amount_minor"]),
+            currency_code=str(payload["currency_code"]),
+            txn_type=payload.get("txn_type", "PURCHASE"),
+            extended_type=payload.get("extended_type"),
         )
     )
 
@@ -103,3 +100,21 @@ def status(request: HttpRequest):
     if not txn_id:
         return JsonResponse({"error": "transaction_id required"}, status=400)
     return JsonResponse(service.status_inquiry(str(txn_id)))
+
+
+@csrf_exempt
+def confirm(request: HttpRequest):
+    if (resp := _require_post(request)):
+        return resp
+    payload = _parse_json(request)
+    required_keys = {"transaction_id", "amount_minor", "currency_code"}
+    if not required_keys.issubset(payload):
+        return JsonResponse({"error": "transaction_id, amount_minor, currency_code required"}, status=400)
+    return JsonResponse(
+        service.confirm_transaction(
+            transaction_id=str(payload["transaction_id"]),
+            amount_minor=int(payload["amount_minor"]),
+            currency_code=str(payload["currency_code"]),
+            txn_type=payload.get("txn_type", "PURCHASE"),
+        )
+    )

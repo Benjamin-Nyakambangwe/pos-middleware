@@ -25,6 +25,7 @@ def build_transaction(
     extended_type: Optional[str] = None,
     reversal: bool = False,
     retrieval_ref: Optional[str] = None,
+    message_type: Optional[str] = None,
 ) -> str:
     root = _build_root()
     attrs = {
@@ -41,6 +42,8 @@ def build_transaction(
         attrs["Reversal"] = "TRUE"
     if retrieval_ref:
         attrs["RetrievalRefNr"] = retrieval_ref
+    if message_type:
+        attrs["MessageType"] = message_type
     ET.SubElement(root, f"{ESP_TAG}Transaction", attrs)
     return ET.tostring(root, encoding="utf-8", xml_declaration=False).decode("utf-8")
 

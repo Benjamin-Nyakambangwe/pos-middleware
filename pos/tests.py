@@ -44,4 +44,8 @@ class XmlCodecTests(TestCase):
         self.assertIn('TransactionAmount="500"', xml)
         self.assertIn('Type="PURCHASE"', xml)
 
+    def test_build_transaction_confirm(self):
+        xml = build_transaction("PURCHASE", "TERM0001", "123456", 500, "840", message_type="CONFIRM")
+        self.assertIn('MessageType="CONFIRM"', xml)
+
 # Create your tests here.
